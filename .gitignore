@@ -1,0 +1,24 @@
+# Task 3 dataset: each member downloads it into data/ (see README). Never committed, never in the ZIP.
+data/
+*.zip
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# MATLAB
+*.asv
+*.autosave
+slprj/
+
+# Scratch and build output
+cache/
+Group10-codes/
+Claude outputs/
+
+# OS and editors
+.DS_Store
+.vscode/
+.idea/
