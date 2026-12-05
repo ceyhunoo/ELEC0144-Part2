@@ -1,6 +1,7 @@
 # CODE MAP of show_classes.py
 # Settings   which frame to show per class (training objects only; no test object is ever shown)
-# Figure     one RGB crop per class with its depth image below; missing depth (value 0) shown in red
+# Figure     one RGB crop per class with its depth image below (missing depth, value 0, in red) and, in the
+#            third row, the same depth crop as the depth network sees it (depth_to_image, 3d)
 # Numbers    share of missing depth inside the object mask per class (every 10th training frame); share of
 #            pure-black pixels outside the mask (every 40th training frame); range of crop sizes (training and
 #            validation frames)
@@ -13,7 +14,7 @@ import matplotlib
 import matplotlib.pyplot as plt
 from PIL import Image
 
-from t3_common import read_frames, class_names, pad_to_square, DATA_DIR, RESULTS_DIR
+from t3_common import read_frames, class_names, pad_to_square, depth_to_image, DATA_DIR, RESULTS_DIR
 
 names = class_names()
 train = read_frames('train')
@@ -22,7 +23,7 @@ VIDEO, INDEX = '2', 10          # the 11th frame of video 2 of each class's firs
 
 # %% Figure
 matplotlib.rcParams.update({'font.size': 8})
-fig, axes = plt.subplots(2, len(names), figsize=(7.2, 2.7))
+fig, axes = plt.subplots(3, len(names), figsize=(7.2, 3.8))
 for j, c in enumerate(names):
     rows = [r for r in train if r['category'] == c and r['video'] == VIDEO]
     first = sorted({r['object'] for r in rows}, key=lambda o: int(o.rsplit('_', 1)[1]))[0]
@@ -38,11 +39,13 @@ for j, c in enumerate(names):
     missing = np.zeros((*depth.shape, 4))
     missing[mask & (depth == 0)] = [1, 0, 0, 1]                      # on the object, no depth
     axes[1, j].imshow(missing)
+    axes[2, j].imshow(pad_to_square(Image.fromarray(depth_to_image(np.array(Image.open(DATA_DIR / r['depth']))))))
 for ax in axes.ravel():
     ax.set_xticks([])
     ax.set_yticks([])
 axes[0, 0].set_ylabel('RGB')
 axes[1, 0].set_ylabel('depth')
+axes[2, 0].set_ylabel('depth input (3d)')
 plt.tight_layout(pad=0.3)
 RESULTS_DIR.mkdir(parents=True, exist_ok=True)
 plt.savefig(RESULTS_DIR / 'fig_classes.png', dpi=200)

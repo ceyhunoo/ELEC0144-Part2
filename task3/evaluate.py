@@ -1,6 +1,6 @@
 # CODE MAP of evaluate.py
 # Settings        the trained runs in task3/models/ and where the results go
-# Choose models   for each network, the run with the best validation balanced accuracy (validation numbers only);
+# Choose models   for each network, the RGB run with the best validation balanced accuracy (validation numbers only);
 #                 per-category validation recall of the chosen models
 # Test            each chosen model predicts the 837 test frames; per-frame predictions saved
 # Results         accuracy, balanced accuracy, per-class recall, confusion matrix, per-object majority vote and
@@ -41,7 +41,9 @@ for path in sorted(MODELS_DIR.glob('*.pt')):
 chosen = {}
 validation_runs = {}
 for net in NETWORKS:
-    candidates = {k: v for k, v in runs.items() if v['model'] == net}
+    # RGB runs only (3b, 3c); the depth runs of 3d are handled by depth_experiment.py. Runs saved
+    # before 3d have no 'modality' entry and are all RGB.
+    candidates = {k: v for k, v in runs.items() if v['model'] == net and v.get('modality', 'rgb') == 'rgb'}
     best = max(candidates, key=lambda k: (candidates[k]['val_balanced_accuracy'], candidates[k]['val_accuracy']))
     chosen[net] = best
     for k, v in candidates.items():

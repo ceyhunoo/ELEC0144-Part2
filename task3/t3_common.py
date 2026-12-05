@@ -1,8 +1,10 @@
 # CODE MAP of t3_common.py
 # Settings            folders, image size, ImageNet statistics, pretrained weight files and their checksums
 # Frames              read_frames(): rows of splits/frames.csv for one split; class names in label order
-# Image preparation   pad_to_square(), eval_transform (pad, resize to 224, normalise), train_transform (adds augmentation)
-# Dataset             FrameDataset: loads the RGB frames of one split into memory, returns (image tensor, label)
+# Image preparation   pad_to_square(), eval_transform (pad, resize to 224, normalise), train_transform (adds augmentation);
+#                     depth_train_transform (the same augmentation without the colour changes)
+# Depth images        depth_to_image(): a depth crop in mm -> a colour image the pretrained networks can take (3d)
+# Dataset             FrameDataset: loads the RGB or the depth frames of one split into memory, returns (image tensor, label)
 # Models              build_model(): ImageNet ResNet-18 or MobileNetV2 with a new 6-class last layer
 # Prediction          predict(): true and predicted labels for every frame in a loader
 # Metrics             metrics(): accuracy, balanced accuracy, per-class recall, confusion matrix
@@ -10,7 +12,7 @@
 # AI use              Claude Opus 5.5 (claude.ai), default settings
 
 # %% Settings
-# Shared by train.py, evaluate.py and demo.py; nothing runs when this file is imported.
+# Shared by the other task3 scripts; nothing runs when this file is imported.
 import csv
 import hashlib
 from pathlib import Path
@@ -19,6 +21,7 @@ import numpy as np
 import torch
 import torch.nn as nn
 import torchvision
+from matplotlib import colormaps
 from PIL import Image
 from torchvision import transforms as T
 
@@ -91,18 +94,66 @@ train_transform = T.Compose([
     T.Normalize(IMAGENET_MEAN, IMAGENET_STD),
 ])
 
+# Depth (3d): the same geometric changes as for RGB, so both inputs get the same augmentation budget.
+# No colour jitter: the colours of a depth image encode distance, not lighting.
+depth_train_transform = T.Compose([
+    T.Lambda(pad_to_square),
+    T.RandomRotation(10, fill=0),
+    T.RandomResizedCrop(IMAGE_SIZE, scale=(0.8, 1.0), ratio=(0.9, 1.1)),
+    T.RandomHorizontalFlip(),
+    T.ToTensor(),
+    T.Normalize(IMAGENET_MEAN, IMAGENET_STD),
+])
+
+
+# %% Depth images
+DEPTH_PERCENTILES = (2, 98)                          # robust near and far limits of the object's depth
+JET = (colormaps['jet'](np.linspace(0, 1, 256))[:, :3] * 255).astype(np.uint8)   # 256 x 3 colour table
+
+
+def depth_to_image(depth_mm):
+    """Turn a depth crop into a 3-channel image for a network pretrained on RGB (3d).
+    In:  depth_mm, 2-D uint16 array in millimetres; 0 = no reading or outside the object (the
+         dataset's depth crops are already 0 outside the object mask).
+    1. Valid pixels are those with depth > 0.
+    2. Near and far limits: the 2nd and 98th percentiles of the valid depths, so the few background
+       pixels at the mask edge, which can be metres behind the object, do not set the scale.
+    3. Scale every valid pixel to 0 (far limit) .. 1 (near limit), clipped. The image then shows the
+       object's shape (depth relative to itself), not how far it was from the camera.
+    4. Colour the 0..1 values with the jet colour map (blue far, red near), as Eitel et al. did with this
+       dataset, so the three input channels carry different information, as they do for RGB.
+    5. Pixels with no depth stay black, the same as the background around every object.
+    Out: H x W x 3 uint8 array."""
+    out = np.zeros(depth_mm.shape + (3,), dtype=np.uint8)
+    valid = depth_mm > 0
+    if not valid.any():                              # no reading at all: an all-black image
+        return out
+    near, far = np.percentile(depth_mm[valid], DEPTH_PERCENTILES)
+    scaled = np.clip((far - depth_mm[valid].astype(float)) / max(far - near, 1.0), 0, 1)
+    out[valid] = JET[np.round(scaled * 255).astype(int)]
+    return out
+
 
 # %% Dataset
 class FrameDataset(torch.utils.data.Dataset):
-    """RGB frames of one split. All images are read once into memory (about 6,800 small crops),
-    so each epoch only applies the transform."""
+    """Frames of one split, as RGB crops (modality 'rgb') or as depth crops turned into colour images
+    by depth_to_image() (modality 'depth'). Both use the same rows of splits/frames.csv, so the two
+    inputs cover exactly the same frames. All images are read once into memory (about 6,800 small
+    crops), so each epoch only applies the transform."""
 
-    def __init__(self, split, transform):
+    def __init__(self, split, transform, modality='rgb'):
         self.rows = read_frames(split)
         self.transform = transform
-        self.images = [Image.open(DATA_DIR / r['rgb']).convert('RGB') for r in self.rows]
-        for im in self.images:
-            im.load()                                # decode now, not at every epoch
+        self.modality = modality
+        if modality == 'rgb':
+            self.images = [Image.open(DATA_DIR / r['rgb']).convert('RGB') for r in self.rows]
+            for im in self.images:
+                im.load()                            # decode now, not at every epoch
+        elif modality == 'depth':
+            self.images = [Image.fromarray(depth_to_image(np.array(Image.open(DATA_DIR / r['depth']))))
+                           for r in self.rows]
+        else:
+            raise ValueError(modality)
         self.labels = np.array([r['label'] for r in self.rows])
 
     def __len__(self):

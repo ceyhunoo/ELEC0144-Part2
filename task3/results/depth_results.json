@@ -1,0 +1,1286 @@
+{
+  "question_groups": {
+    "shape": [
+      "bowl",
+      "coffee_mug",
+      "plate"
+    ],
+    "appearance": [
+      "food_can",
+      "soda_can",
+      "water_bottle"
+    ]
+  },
+  "rgb_run": "mobilenet_v2_finetune_s2026",
+  "depth_runs": {
+    "mobilenet_v2_depth_finetune_s2026": {
+      "mode": "finetune",
+      "best_epoch": 6,
+      "val_balanced_accuracy": 0.8025956284153005,
+      "val_accuracy": 0.9045961002785515,
+      "chosen": false
+    },
+    "mobilenet_v2_depth_frozen_s2026": {
+      "mode": "frozen",
+      "best_epoch": 1,
+      "val_balanced_accuracy": 0.832168756290837,
+      "val_accuracy": 0.8725626740947076,
+      "chosen": true
+    }
+  },
+  "depth_run": "mobilenet_v2_depth_frozen_s2026",
+  "val": {
+    "rgb": {
+      "accuracy": 0.9505571030640668,
+      "balanced_accuracy": 0.9425936123348017,
+      "recall": {
+        "bowl": 0.9375,
+        "coffee_mug": 1.0,
+        "plate": 0.7180616740088106,
+        "food_can": 1.0,
+        "soda_can": 1.0,
+        "water_bottle": 1.0
+      },
+      "shape_group_recall": 0.8851872246696035,
+      "appearance_group_recall": 1.0,
+      "confusion": [
+        [
+          105,
+          7,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          221,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          64,
+          0,
+          163,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          478,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          122,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          276
+        ]
+      ],
+      "per_object": {
+        "bowl_4": {
+          "true": "bowl",
+          "majority_vote": "bowl",
+          "share_correct": 0.9375
+        },
+        "coffee_mug_2": {
+          "true": "coffee_mug",
+          "majority_vote": "coffee_mug",
+          "share_correct": 1.0
+        },
+        "coffee_mug_4": {
+          "true": "coffee_mug",
+          "majority_vote": "coffee_mug",
+          "share_correct": 1.0
+        },
+        "food_can_13": {
+          "true": "food_can",
+          "majority_vote": "food_can",
+          "share_correct": 1.0
+        },
+        "food_can_6": {
+          "true": "food_can",
+          "majority_vote": "food_can",
+          "share_correct": 1.0
+        },
+        "food_can_9": {
+          "true": "food_can",
+          "majority_vote": "food_can",
+          "share_correct": 1.0
+        },
+        "plate_5": {
+          "true": "plate",
+          "majority_vote": "bowl",
+          "share_correct": 0.43859649122807015
+        },
+        "plate_6": {
+          "true": "plate",
+          "majority_vote": "plate",
+          "share_correct": 1.0
+        },
+        "soda_can_4": {
+          "true": "soda_can",
+          "majority_vote": "soda_can",
+          "share_correct": 1.0
+        },
+        "water_bottle_10": {
+          "true": "water_bottle",
+          "majority_vote": "water_bottle",
+          "share_correct": 1.0
+        },
+        "water_bottle_6": {
+          "true": "water_bottle",
+          "majority_vote": "water_bottle",
+          "share_correct": 1.0
+        }
+      },
+      "objects_right_by_majority_vote": 10
+    },
+    "depth": {
+      "accuracy": 0.8725626740947076,
+      "balanced_accuracy": 0.832168756290837,
+      "recall": {
+        "bowl": 0.7589285714285714,
+        "coffee_mug": 1.0,
+        "plate": 1.0,
+        "food_can": 0.8305439330543933,
+        "soda_can": 0.4180327868852459,
+        "water_bottle": 0.9855072463768116
+      },
+      "shape_group_recall": 0.9196428571428571,
+      "appearance_group_recall": 0.744694655438817,
+      "confusion": [
+        [
+          85,
+          27,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          221,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          227,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          397,
+          79,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          51,
+          71
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          4,
+          272
+        ]
+      ],
+      "per_object": {
+        "bowl_4": {
+          "true": "bowl",
+          "majority_vote": "bowl",
+          "share_correct": 0.7589285714285714
+        },
+        "coffee_mug_2": {
+          "true": "coffee_mug",
+          "majority_vote": "coffee_mug",
+          "share_correct": 1.0
+        },
+        "coffee_mug_4": {
+          "true": "coffee_mug",
+          "majority_vote": "coffee_mug",
+          "share_correct": 1.0
+        },
+        "food_can_13": {
+          "true": "food_can",
+          "majority_vote": "food_can",
+          "share_correct": 0.9878787878787879
+        },
+        "food_can_6": {
+          "true": "food_can",
+          "majority_vote": "food_can",
+          "share_correct": 0.7051282051282052
+        },
+        "food_can_9": {
+          "true": "food_can",
+          "majority_vote": "food_can",
+          "share_correct": 0.7898089171974523
+        },
+        "plate_5": {
+          "true": "plate",
+          "majority_vote": "plate",
+          "share_correct": 1.0
+        },
+        "plate_6": {
+          "true": "plate",
+          "majority_vote": "plate",
+          "share_correct": 1.0
+        },
+        "soda_can_4": {
+          "true": "soda_can",
+          "majority_vote": "water_bottle",
+          "share_correct": 0.4180327868852459
+        },
+        "water_bottle_10": {
+          "true": "water_bottle",
+          "majority_vote": "water_bottle",
+          "share_correct": 0.9746835443037974
+        },
+        "water_bottle_6": {
+          "true": "water_bottle",
+          "majority_vote": "water_bottle",
+          "share_correct": 1.0
+        }
+      },
+      "objects_right_by_majority_vote": 10
+    },
+    "rgb+depth": {
+      "accuracy": 0.9986072423398329,
+      "balanced_accuracy": 0.9972677595628415,
+      "recall": {
+        "bowl": 1.0,
+        "coffee_mug": 1.0,
+        "plate": 1.0,
+        "food_can": 1.0,
+        "soda_can": 0.9836065573770492,
+        "water_bottle": 1.0
+      },
+      "shape_group_recall": 1.0,
+      "appearance_group_recall": 0.9945355191256832,
+      "confusion": [
+        [
+          112,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          221,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          227,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          478,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          120,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          276
+        ]
+      ],
+      "per_object": {
+        "bowl_4": {
+          "true": "bowl",
+          "majority_vote": "bowl",
+          "share_correct": 1.0
+        },
+        "coffee_mug_2": {
+          "true": "coffee_mug",
+          "majority_vote": "coffee_mug",
+          "share_correct": 1.0
+        },
+        "coffee_mug_4": {
+          "true": "coffee_mug",
+          "majority_vote": "coffee_mug",
+          "share_correct": 1.0
+        },
+        "food_can_13": {
+          "true": "food_can",
+          "majority_vote": "food_can",
+          "share_correct": 1.0
+        },
+        "food_can_6": {
+          "true": "food_can",
+          "majority_vote": "food_can",
+          "share_correct": 1.0
+        },
+        "food_can_9": {
+          "true": "food_can",
+          "majority_vote": "food_can",
+          "share_correct": 1.0
+        },
+        "plate_5": {
+          "true": "plate",
+          "majority_vote": "plate",
+          "share_correct": 1.0
+        },
+        "plate_6": {
+          "true": "plate",
+          "majority_vote": "plate",
+          "share_correct": 1.0
+        },
+        "soda_can_4": {
+          "true": "soda_can",
+          "majority_vote": "soda_can",
+          "share_correct": 0.9836065573770492
+        },
+        "water_bottle_10": {
+          "true": "water_bottle",
+          "majority_vote": "water_bottle",
+          "share_correct": 1.0
+        },
+        "water_bottle_6": {
+          "true": "water_bottle",
+          "majority_vote": "water_bottle",
+          "share_correct": 1.0
+        }
+      },
+      "objects_right_by_majority_vote": 11
+    },
+    "frames": 1436,
+    "agreement": {
+      "same_answer": 0.8231197771587744,
+      "rgb_wrong_frames": 71,
+      "depth_wrong_frames": 183,
+      "both_wrong_frames": 0,
+      "at_least_one_right": 1.0,
+      "fused_wrong_frames": 2,
+      "fused_wrong_mean_confidence": {
+        "rgb": 0.9307824373245239,
+        "depth": 0.9784832000732422
+      }
+    },
+    "missing_depth_share": {
+      "bowl": 0.017149488237071,
+      "coffee_mug": 0.06644967077397597,
+      "plate": 0.01251026913570234,
+      "food_can": 0.22710401496293167,
+      "soda_can": 0.5235242102061031,
+      "water_bottle": 0.6030843278860987
+    },
+    "depth_missing_share_right_wrong": {
+      "bowl": {
+        "right": 0.01578626765629096,
+        "wrong": 0.021441108583971132,
+        "frames_wrong": 27
+      },
+      "coffee_mug": {
+        "right": 0.06644967077397597,
+        "wrong": null,
+        "frames_wrong": 0
+      },
+      "plate": {
+        "right": 0.01251026913570234,
+        "wrong": null,
+        "frames_wrong": 0
+      },
+      "food_can": {
+        "right": 0.24638333913156427,
+        "wrong": 0.1326115249018557,
+        "frames_wrong": 81
+      },
+      "soda_can": {
+        "right": 0.4073754425417927,
+        "wrong": 0.6069550151480725,
+        "frames_wrong": 71
+      },
+      "water_bottle": {
+        "right": 0.6063019677973221,
+        "wrong": 0.384284813922909,
+        "frames_wrong": 4
+      }
+    },
+    "soda_can_missing_vs_bottle_probability_r": 0.7856565196576298
+  },
+  "test": {
+    "rgb": {
+      "accuracy": 0.8912783751493429,
+      "balanced_accuracy": 0.8932782219812982,
+      "recall": {
+        "bowl": 0.9554140127388535,
+        "coffee_mug": 1.0,
+        "plate": 0.40425531914893614,
+        "food_can": 1.0,
+        "soda_can": 1.0,
+        "water_bottle": 1.0
+      },
+      "shape_group_recall": 0.7865564439625965,
+      "appearance_group_recall": 1.0,
+      "confusion": [
+        [
+          150,
+          7,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          108,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          84,
+          0,
+          57,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          158,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          118,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          155
+        ]
+      ],
+      "per_object": {
+        "bowl_6": {
+          "true": "bowl",
+          "majority_vote": "bowl",
+          "share_correct": 0.9554140127388535
+        },
+        "coffee_mug_5": {
+          "true": "coffee_mug",
+          "majority_vote": "coffee_mug",
+          "share_correct": 1.0
+        },
+        "food_can_3": {
+          "true": "food_can",
+          "majority_vote": "food_can",
+          "share_correct": 1.0
+        },
+        "plate_7": {
+          "true": "plate",
+          "majority_vote": "bowl",
+          "share_correct": 0.40425531914893614
+        },
+        "soda_can_2": {
+          "true": "soda_can",
+          "majority_vote": "soda_can",
+          "share_correct": 1.0
+        },
+        "water_bottle_7": {
+          "true": "water_bottle",
+          "majority_vote": "water_bottle",
+          "share_correct": 1.0
+        }
+      },
+      "objects_right_by_majority_vote": 5
+    },
+    "depth": {
+      "accuracy": 0.972520908004779,
+      "balanced_accuracy": 0.9728307485294928,
+      "recall": {
+        "bowl": 0.9554140127388535,
+        "coffee_mug": 1.0,
+        "plate": 1.0,
+        "food_can": 0.9493670886075949,
+        "soda_can": 0.9322033898305084,
+        "water_bottle": 1.0
+      },
+      "shape_group_recall": 0.9851380042462846,
+      "appearance_group_recall": 0.9605234928127011,
+      "confusion": [
+        [
+          150,
+          2,
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          108,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          141,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          150,
+          8,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          110,
+          8
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          155
+        ]
+      ],
+      "per_object": {
+        "bowl_6": {
+          "true": "bowl",
+          "majority_vote": "bowl",
+          "share_correct": 0.9554140127388535
+        },
+        "coffee_mug_5": {
+          "true": "coffee_mug",
+          "majority_vote": "coffee_mug",
+          "share_correct": 1.0
+        },
+        "food_can_3": {
+          "true": "food_can",
+          "majority_vote": "food_can",
+          "share_correct": 0.9493670886075949
+        },
+        "plate_7": {
+          "true": "plate",
+          "majority_vote": "plate",
+          "share_correct": 1.0
+        },
+        "soda_can_2": {
+          "true": "soda_can",
+          "majority_vote": "soda_can",
+          "share_correct": 0.9322033898305084
+        },
+        "water_bottle_7": {
+          "true": "water_bottle",
+          "majority_vote": "water_bottle",
+          "share_correct": 1.0
+        }
+      },
+      "objects_right_by_majority_vote": 6
+    },
+    "rgb+depth": {
+      "accuracy": 0.982078853046595,
+      "balanced_accuracy": 0.9822695035460992,
+      "recall": {
+        "bowl": 1.0,
+        "coffee_mug": 1.0,
+        "plate": 0.8936170212765957,
+        "food_can": 1.0,
+        "soda_can": 1.0,
+        "water_bottle": 1.0
+      },
+      "shape_group_recall": 0.9645390070921985,
+      "appearance_group_recall": 1.0,
+      "confusion": [
+        [
+          157,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          108,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          15,
+          0,
+          126,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          158,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          118,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          155
+        ]
+      ],
+      "per_object": {
+        "bowl_6": {
+          "true": "bowl",
+          "majority_vote": "bowl",
+          "share_correct": 1.0
+        },
+        "coffee_mug_5": {
+          "true": "coffee_mug",
+          "majority_vote": "coffee_mug",
+          "share_correct": 1.0
+        },
+        "food_can_3": {
+          "true": "food_can",
+          "majority_vote": "food_can",
+          "share_correct": 1.0
+        },
+        "plate_7": {
+          "true": "plate",
+          "majority_vote": "plate",
+          "share_correct": 0.8936170212765957
+        },
+        "soda_can_2": {
+          "true": "soda_can",
+          "majority_vote": "soda_can",
+          "share_correct": 1.0
+        },
+        "water_bottle_7": {
+          "true": "water_bottle",
+          "majority_vote": "water_bottle",
+          "share_correct": 1.0
+        }
+      },
+      "objects_right_by_majority_vote": 6
+    },
+    "frames": 837,
+    "agreement": {
+      "same_answer": 0.8637992831541219,
+      "rgb_wrong_frames": 91,
+      "depth_wrong_frames": 23,
+      "both_wrong_frames": 0,
+      "at_least_one_right": 1.0,
+      "fused_wrong_frames": 15,
+      "fused_wrong_mean_confidence": {
+        "rgb": 0.9855758547782898,
+        "depth": 0.978937029838562
+      }
+    },
+    "missing_depth_share": {
+      "bowl": 0.05319515493418739,
+      "coffee_mug": 0.03995353567472009,
+      "plate": 0.005865978337749937,
+      "food_can": 0.2808841947072564,
+      "soda_can": 0.24983335933660078,
+      "water_bottle": 0.7838502665979695
+    },
+    "depth_missing_share_right_wrong": {
+      "bowl": {
+        "right": 0.0529626702463733,
+        "wrong": 0.058176969673060595,
+        "frames_wrong": 7
+      },
+      "coffee_mug": {
+        "right": 0.03995353567472009,
+        "wrong": null,
+        "frames_wrong": 0
+      },
+      "plate": {
+        "right": 0.005865978337749937,
+        "wrong": null,
+        "frames_wrong": 0
+      },
+      "food_can": {
+        "right": 0.2800418172222393,
+        "wrong": 0.2966787725513275,
+        "frames_wrong": 8
+      },
+      "soda_can": {
+        "right": 0.23768225082736266,
+        "wrong": 0.4169111013386251,
+        "frames_wrong": 8
+      },
+      "water_bottle": {
+        "right": 0.7838502665979695,
+        "wrong": null,
+        "frames_wrong": 0
+      }
+    },
+    "soda_can_missing_vs_bottle_probability_r": 0.5690855328694165
+  },
+  "val_checks": {
+    "other_depth_run": "mobilenet_v2_depth_finetune_s2026",
+    "other_depth": {
+      "accuracy": 0.9045961002785515,
+      "balanced_accuracy": 0.8025956284153005,
+      "recall": {
+        "bowl": 0.25,
+        "coffee_mug": 1.0,
+        "plate": 1.0,
+        "food_can": 1.0,
+        "soda_can": 0.5655737704918032,
+        "water_bottle": 1.0
+      },
+      "shape_group_recall": 0.75,
+      "appearance_group_recall": 0.8551912568306012,
+      "confusion": [
+        [
+          28,
+          84,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          221,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          227,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          478,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          69,
+          52
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          276
+        ]
+      ],
+      "per_object": {
+        "bowl_4": {
+          "true": "bowl",
+          "majority_vote": "coffee_mug",
+          "share_correct": 0.25
+        },
+        "coffee_mug_2": {
+          "true": "coffee_mug",
+          "majority_vote": "coffee_mug",
+          "share_correct": 1.0
+        },
+        "coffee_mug_4": {
+          "true": "coffee_mug",
+          "majority_vote": "coffee_mug",
+          "share_correct": 1.0
+        },
+        "food_can_13": {
+          "true": "food_can",
+          "majority_vote": "food_can",
+          "share_correct": 1.0
+        },
+        "food_can_6": {
+          "true": "food_can",
+          "majority_vote": "food_can",
+          "share_correct": 1.0
+        },
+        "food_can_9": {
+          "true": "food_can",
+          "majority_vote": "food_can",
+          "share_correct": 1.0
+        },
+        "plate_5": {
+          "true": "plate",
+          "majority_vote": "plate",
+          "share_correct": 1.0
+        },
+        "plate_6": {
+          "true": "plate",
+          "majority_vote": "plate",
+          "share_correct": 1.0
+        },
+        "soda_can_4": {
+          "true": "soda_can",
+          "majority_vote": "soda_can",
+          "share_correct": 0.5655737704918032
+        },
+        "water_bottle_10": {
+          "true": "water_bottle",
+          "majority_vote": "water_bottle",
+          "share_correct": 1.0
+        },
+        "water_bottle_6": {
+          "true": "water_bottle",
+          "majority_vote": "water_bottle",
+          "share_correct": 1.0
+        }
+      },
+      "objects_right_by_majority_vote": 10
+    },
+    "rgb+other_depth": {
+      "accuracy": 0.9589136490250696,
+      "balanced_accuracy": 0.914153981264637,
+      "recall": {
+        "bowl": 0.6160714285714286,
+        "coffee_mug": 1.0,
+        "plate": 1.0,
+        "food_can": 1.0,
+        "soda_can": 0.8688524590163934,
+        "water_bottle": 1.0
+      },
+      "shape_group_recall": 0.8720238095238096,
+      "appearance_group_recall": 0.9562841530054644,
+      "confusion": [
+        [
+          69,
+          43,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          221,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          227,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          478,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          106,
+          16
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          276
+        ]
+      ],
+      "per_object": {
+        "bowl_4": {
+          "true": "bowl",
+          "majority_vote": "bowl",
+          "share_correct": 0.6160714285714286
+        },
+        "coffee_mug_2": {
+          "true": "coffee_mug",
+          "majority_vote": "coffee_mug",
+          "share_correct": 1.0
+        },
+        "coffee_mug_4": {
+          "true": "coffee_mug",
+          "majority_vote": "coffee_mug",
+          "share_correct": 1.0
+        },
+        "food_can_13": {
+          "true": "food_can",
+          "majority_vote": "food_can",
+          "share_correct": 1.0
+        },
+        "food_can_6": {
+          "true": "food_can",
+          "majority_vote": "food_can",
+          "share_correct": 1.0
+        },
+        "food_can_9": {
+          "true": "food_can",
+          "majority_vote": "food_can",
+          "share_correct": 1.0
+        },
+        "plate_5": {
+          "true": "plate",
+          "majority_vote": "plate",
+          "share_correct": 1.0
+        },
+        "plate_6": {
+          "true": "plate",
+          "majority_vote": "plate",
+          "share_correct": 1.0
+        },
+        "soda_can_4": {
+          "true": "soda_can",
+          "majority_vote": "soda_can",
+          "share_correct": 0.8688524590163934
+        },
+        "water_bottle_10": {
+          "true": "water_bottle",
+          "majority_vote": "water_bottle",
+          "share_correct": 1.0
+        },
+        "water_bottle_6": {
+          "true": "water_bottle",
+          "majority_vote": "water_bottle",
+          "share_correct": 1.0
+        }
+      },
+      "objects_right_by_majority_vote": 11
+    },
+    "rgb_resnet18+rgb_mobilenet_v2": {
+      "accuracy": 0.9380222841225627,
+      "balanced_accuracy": 0.9241005873715125,
+      "recall": {
+        "bowl": 0.875,
+        "coffee_mug": 1.0,
+        "plate": 0.6696035242290749,
+        "food_can": 1.0,
+        "soda_can": 1.0,
+        "water_bottle": 1.0
+      },
+      "shape_group_recall": 0.8482011747430249,
+      "appearance_group_recall": 1.0,
+      "confusion": [
+        [
+          98,
+          14,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          221,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          75,
+          0,
+          152,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          478,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          122,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          276
+        ]
+      ],
+      "per_object": {
+        "bowl_4": {
+          "true": "bowl",
+          "majority_vote": "bowl",
+          "share_correct": 0.875
+        },
+        "coffee_mug_2": {
+          "true": "coffee_mug",
+          "majority_vote": "coffee_mug",
+          "share_correct": 1.0
+        },
+        "coffee_mug_4": {
+          "true": "coffee_mug",
+          "majority_vote": "coffee_mug",
+          "share_correct": 1.0
+        },
+        "food_can_13": {
+          "true": "food_can",
+          "majority_vote": "food_can",
+          "share_correct": 1.0
+        },
+        "food_can_6": {
+          "true": "food_can",
+          "majority_vote": "food_can",
+          "share_correct": 1.0
+        },
+        "food_can_9": {
+          "true": "food_can",
+          "majority_vote": "food_can",
+          "share_correct": 1.0
+        },
+        "plate_5": {
+          "true": "plate",
+          "majority_vote": "bowl",
+          "share_correct": 0.34210526315789475
+        },
+        "plate_6": {
+          "true": "plate",
+          "majority_vote": "plate",
+          "share_correct": 1.0
+        },
+        "soda_can_4": {
+          "true": "soda_can",
+          "majority_vote": "soda_can",
+          "share_correct": 1.0
+        },
+        "water_bottle_10": {
+          "true": "water_bottle",
+          "majority_vote": "water_bottle",
+          "share_correct": 1.0
+        },
+        "water_bottle_6": {
+          "true": "water_bottle",
+          "majority_vote": "water_bottle",
+          "share_correct": 1.0
+        }
+      },
+      "objects_right_by_majority_vote": 10
+    }
+  },
+  "missing_depth_per_object": [
+    {
+      "category": "soda_can",
+      "split": "test",
+      "object": "soda_can_2",
+      "share": 0.24983335933660078
+    },
+    {
+      "category": "soda_can",
+      "split": "train",
+      "object": "soda_can_1",
+      "share": 0.31379548079079866
+    },
+    {
+      "category": "soda_can",
+      "split": "train",
+      "object": "soda_can_3",
+      "share": 0.210576081456894
+    },
+    {
+      "category": "soda_can",
+      "split": "train",
+      "object": "soda_can_5",
+      "share": 0.09685916785723679
+    },
+    {
+      "category": "soda_can",
+      "split": "train",
+      "object": "soda_can_6",
+      "share": 0.09874210930342665
+    },
+    {
+      "category": "soda_can",
+      "split": "val",
+      "object": "soda_can_4",
+      "share": 0.5235242102061031
+    },
+    {
+      "category": "water_bottle",
+      "split": "test",
+      "object": "water_bottle_7",
+      "share": 0.7838502665979695
+    },
+    {
+      "category": "water_bottle",
+      "split": "train",
+      "object": "water_bottle_1",
+      "share": 0.40666325643829404
+    },
+    {
+      "category": "water_bottle",
+      "split": "train",
+      "object": "water_bottle_2",
+      "share": 0.3882336302226051
+    },
+    {
+      "category": "water_bottle",
+      "split": "train",
+      "object": "water_bottle_3",
+      "share": 0.5487308078753903
+    },
+    {
+      "category": "water_bottle",
+      "split": "train",
+      "object": "water_bottle_4",
+      "share": 0.5006319452609038
+    },
+    {
+      "category": "water_bottle",
+      "split": "train",
+      "object": "water_bottle_5",
+      "share": 0.4357056453675418
+    },
+    {
+      "category": "water_bottle",
+      "split": "train",
+      "object": "water_bottle_9",
+      "share": 0.4804624427108463
+    },
+    {
+      "category": "water_bottle",
+      "split": "val",
+      "object": "water_bottle_10",
+      "share": 0.5274634482987058
+    },
+    {
+      "category": "water_bottle",
+      "split": "val",
+      "object": "water_bottle_6",
+      "share": 0.7043394039437944
+    }
+  ],
+  "cost": {
+    "GMACs_per_image": {
+      "rgb": 0.299501952,
+      "depth": 0.299501952,
+      "rgb+depth": 0.599003904
+    },
+    "ms_per_image_1_thread": {
+      "rgb": 33.56733300006454,
+      "depth": 31.178061500213516,
+      "rgb+depth": 64.13961249972999
+    },
+    "time_ratio_to_rgb": {
+      "depth": {
+        "median": 0.9840524974897155,
+        "min": 0.7632328520387766,
+        "max": 1.2155799630761104
+      },
+      "rgb+depth": {
+        "median": 2.0239242524542194,
+        "min": 1.3844260114444247,
+        "max": 2.782864642881156
+      }
+    }
+  }
+}

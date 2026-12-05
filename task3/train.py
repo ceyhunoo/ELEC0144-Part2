@@ -1,5 +1,6 @@
 # CODE MAP of train.py
-# Settings     command-line choices (network, what is trained, epochs, seed) and the fixed training recipe
+# Settings     command-line choices (network, what is trained, RGB or depth input, epochs, seed) and the fixed
+#              training recipe
 # Data         training and validation frames only; the test frames are never loaded in this file
 # Model        pretrained network with a new 6-class layer; in 'frozen' mode only that layer learns
 # Optimiser    SGD with momentum; pretrained layers get a 10x smaller step than the new layer; cosine decay
@@ -13,6 +14,7 @@
 # Run from the repo folder, for example:
 #   python task3/train.py --model resnet18 --mode finetune
 #   python task3/train.py --model mobilenet_v2 --mode frozen
+#   python task3/train.py --model mobilenet_v2 --mode finetune --modality depth     (3d)
 import argparse
 import csv
 import random
@@ -22,13 +24,15 @@ import numpy as np
 import torch
 import torch.nn as nn
 
-from t3_common import (FrameDataset, train_transform, eval_transform, build_model, new_layer,
-                       predict, metrics, pick_device, class_names, MODELS_DIR, RESULTS_DIR)
+from t3_common import (FrameDataset, train_transform, depth_train_transform, eval_transform, build_model,
+                       new_layer, predict, metrics, pick_device, class_names, MODELS_DIR, RESULTS_DIR)
 
 parser = argparse.ArgumentParser()
 parser.add_argument('--model', choices=['resnet18', 'mobilenet_v2'], default='resnet18')
 parser.add_argument('--mode', choices=['finetune', 'frozen'], default='finetune',
                     help='finetune: every layer learns; frozen: only the new 6-class layer learns')
+parser.add_argument('--modality', choices=['rgb', 'depth'], default='rgb',
+                    help='rgb: the colour crops (3b, 3c); depth: the depth crops as colour-mapped images (3d)')
 parser.add_argument('--epochs', type=int, default=8)
 parser.add_argument('--seed', type=int, default=2026)
 parser.add_argument('--threads', type=int, default=None, help='CPU threads (default: PyTorch chooses)')
@@ -41,7 +45,8 @@ LR_PRETRAINED = 0.001   # pretrained layers: 10x smaller, so ImageNet features a
 MOMENTUM = 0.9
 WEIGHT_DECAY = 1e-4     # small L2 penalty (ResNet's ImageNet value), the same for both networks
 
-run = f'{args.model}_{args.mode}_s{args.seed}'
+# Run name, e.g. mobilenet_v2_finetune_s2026 (RGB) or mobilenet_v2_depth_finetune_s2026 (depth).
+run = f'{args.model}_{"depth_" if args.modality == "depth" else ""}{args.mode}_s{args.seed}'
 if args.threads:
     torch.set_num_threads(args.threads)
 random.seed(args.seed)
@@ -52,8 +57,9 @@ print(f'{run}: device {device}, {torch.get_num_threads()} CPU threads')
 
 
 # %% Data
-train_set = FrameDataset('train', train_transform)
-val_set = FrameDataset('val', eval_transform)
+train_set = FrameDataset('train', depth_train_transform if args.modality == 'depth' else train_transform,
+                         args.modality)
+val_set = FrameDataset('val', eval_transform, args.modality)
 train_loader = torch.utils.data.DataLoader(train_set, batch_size=BATCH_SIZE, shuffle=True,
                                            generator=torch.Generator().manual_seed(args.seed))
 val_loader = torch.utils.data.DataLoader(val_set, batch_size=64, shuffle=False)
@@ -149,7 +155,8 @@ for epoch in range(1, args.epochs + 1):
 # %% Save
 MODELS_DIR.mkdir(parents=True, exist_ok=True)
 RESULTS_DIR.mkdir(parents=True, exist_ok=True)
-torch.save({'model': args.model, 'mode': args.mode, 'seed': args.seed, 'class_names': names,
+torch.save({'model': args.model, 'mode': args.mode, 'modality': args.modality, 'seed': args.seed,
+            'class_names': names,
             'best_epoch': best['epoch'], 'val_balanced_accuracy': best['balanced_accuracy'],
             'val_accuracy': best['accuracy'], 'epochs': args.epochs,
             'recipe': {'batch_size': BATCH_SIZE, 'lr_new': LR_NEW, 'lr_pretrained': LR_PRETRAINED,
