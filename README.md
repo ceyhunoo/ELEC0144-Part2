@@ -1,33 +1,56 @@
-# ELEC0144 Part II: Team 10
+# ELEC0144 Part II: Group 10
 
-Team 10's working repo for ELEC0144 Machine Learning for Robotics, Assignment Part II:
-Task 3 (transfer learning on RGB-D images) and Task 4 (Q-learning for robot energy management).
-This README is for the team. The README for the assessor goes in `Group10-codes.zip` and is written at the end.
+Code for ELEC0144 Machine Learning for Robotics, Assignment Part II:
+Task 3 (transfer learning on RGB-D images of household objects) and Task 4 (Q-learning for robot energy management).
+Python 3.12 with [uv](https://docs.astral.sh/uv/). Part I is in a separate repo, `ELEC0144-Machine-Learning-for-Robotics`.
 
-Part I is in a separate repo, `ELEC0144-Machine-Learning-for-Robotics` (tag `part1-submitted`).
+## Setup
+1. `uv sync` in this folder installs NumPy, Matplotlib, PyTorch and torchvision at the versions in `uv.lock`.
+2. Task 3 data (not in git, not in the ZIP). From https://rgbd-dataset.cs.washington.edu/dataset/rgbd-dataset_eval/
+   download `rgbd-dataset_eval.zip`, `README.txt` and `testinstance_ids.txt`. Unzip the zip into `data/`, so that
+   `data/rgbd-dataset_eval/<category>/<object>/` exists, and put `testinstance_ids.txt` in `data/`.
+3. ImageNet weights for Task 3 (not in git). Save these two files in `data/weights/`; their SHA-256 is checked when loaded:
+   - https://download.pytorch.org/models/resnet18-f37072fd.pth
+   - https://download.pytorch.org/models/mobilenet_v2-b0353104.pth
 
-## Open decisions
-- Language: Python or MATLAB. To be decided by Wed 25 Nov. The brief prefers MATLAB because the
-  hackathon is in MATLAB; Python only if all four of us agree.
-- Who leads Task 3 and who leads Task 4. Everyone gets viva questions on both tasks.
+## Task 3: commands (run from this folder)
+| Step | Command | Writes |
+|---|---|---|
+| Split (done once, frozen) | `uv run python task3/make_split.py` | `splits/objects.csv`, `splits/frames.csv`; a rerun checks they are unchanged |
+| Example frames (Fig. 1) | `uv run python task3/show_classes.py` | `task3/results/fig_classes.png` |
+| Training, four runs | `uv run python task3/train.py --model resnet18 --mode frozen`<br>`uv run python task3/train.py --model resnet18 --mode finetune`<br>`uv run python task3/train.py --model mobilenet_v2 --mode frozen`<br>`uv run python task3/train.py --model mobilenet_v2 --mode finetune` | `task3/models/<run>.pt`, `task3/results/<run>_history.csv` |
+| Choice on validation, then the test evaluation | `uv run python task3/evaluate.py` | `task3/results/test_results.json`, `selection.json`, `test_predictions_<run>.csv` |
+| Figures 2-4 of the report | `uv run python task3/figures.py` | `fig_validation_curves.png`, `fig_test_confusion.png`, `fig_hardest_object.png`, `hardest_object.json` |
+| Viva demo | `uv run python task3/demo.py --model resnet18` (or `--model mobilenet_v2`) | prints the test results of the saved model, shows example frames |
 
-## Layout (filled in once the language is chosen)
-- `task3/`: Washington RGB-D experiments (ResNet-18, MobileNetV2, RGB vs depth)
-- `task4/`: delivery-robot environment, Q-learning agent, rule-based controller
-- `splits/`: the Task 3 training/validation/test split, committed and frozen once chosen
-- `data/`: the dataset, downloaded by each member; ignored by git
+The reported results were produced on CPU (see `task3/results/test_results.json` for the processor and PyTorch version).
+Retraining on another device or PyTorch version gives slightly different numbers; the saved models in `task3/models/`
+reproduce the reported accuracies and predictions exactly with `evaluate.py` or `demo.py`. The CPU times in
+`test_results.json` are measured afresh on every run of `evaluate.py`, so they change slightly. The test frames are only
+read by `evaluate.py`, `figures.py` and `demo.py`, never by `train.py`.
 
-## Data (Task 3)
-1. Download `rgbd-dataset_eval.zip` from https://rgbd-dataset.cs.washington.edu/dataset/rgbd-dataset_eval/
-2. Unzip it into `data/` in this folder. Git ignores `data/` and every `.zip`.
-3. Read the dataset's `README.txt` and `testinstance_ids.txt` before choosing categories.
+`demo.py` and `evaluate.py` need the dataset in `data/`, `splits/` and `task3/models/`, but not the ImageNet weight files.
+`demo.py` opens a figure window at the end, so run it where a display is available.
 
-## Rules from the brief we keep to
-- Task 3 test set = one trial from `testinstance_ids.txt`. Every image of an object stays in one split.
-  The same six classes and split for 3b, 3c and 3d. No changes after seeing test results; the test set
-  is only used for the final evaluation.
-- Task 4: environment and Q-learning written by us, no RL toolbox or ready-made agent. Both
-  controllers are compared on the same request sequences, none used in training, with epsilon = 0.
+## Task 4: commands
+| Step | Command | Output |
+|---|---|---|
+| Environment checks (4a) | `uv run python task4/check_env.py` | 31 PASS lines and the example episode |
+| Rule-based controller (4c) | `uv run python task4/rule_based.py` | the 4c measures on the 10,000 evaluation sequences |
+
+## Layout
+- `task3/`: `t3_common.py` (shared data, image preparation, models, metrics), `make_split.py`, `train.py`, `evaluate.py`,
+  `figures.py`, `demo.py`, `show_classes.py`; `models/` saved networks; `results/` histories, test results and figures
+- `task4/`: `robot_env.py` (environment), `check_env.py`, `rule_based.py`
+- `splits/`: the frozen Task 3 split
+- `data/`: dataset and ImageNet weights, downloaded by each member; ignored by git
+
+## Rules we keep to
+- Task 3 test set = one trial from `testinstance_ids.txt` (trial 9). Every image of an object stays in one split.
+  The same six classes and split for 3b, 3c and 3d. No changes after seeing test results; the test set is only used
+  for the final evaluation.
+- Task 4: environment and Q-learning written by us, no RL toolbox or ready-made agent. Both controllers are compared
+  on the same request sequences, none used in training, with epsilon = 0.
 - 3d and 4d: write down the question and every member's prediction before running anything.
 - Every code file starts with a code map; its last line names the AI tool used (or "none").
   The report says which AI tools were used, for what, and how their output was checked.
@@ -35,4 +58,5 @@ Part I is in a separate repo, `ELEC0144-Machine-Learning-for-Robotics` (tag `par
 
 ## Workflow
 - Pull before you start; commit and push each working change.
-- Don't commit the dataset or large training output. Which saved models go in git for the viva demo: TBC.
+- Don't commit the dataset or the ImageNet weight files.
+- Task 4 training must not use seed 2026: a generator with that seed replays the evaluation request sequences.

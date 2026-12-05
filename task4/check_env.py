@@ -2,10 +2,12 @@
 # Settings          imports the environment, seed for the random checks, check() helper that prints PASS / FAIL
 # Reward table      one step from a chosen state for every row of the brief's table, plus the edge cases
 # Request expiry    an unserved request is gone at the next decision (Wait, Charge, idle Work)
-# Episode end       exactly 12 decisions without failure; the episode stops at the failing decision
-# Request draws     request rate 0.7 and independence from the previous request, fresh and replayed
+# Episode end       exactly 12 decisions without failure; the episode stops at the failing decision; a step after
+#                   the end, or fresh draws without a random generator, are refused with an error
+# Request draws     request rate 0.7, independent of the previous request and of the action just taken
 # Battery values    which battery levels an episode can reach from a full battery
 # Example episode   one hand-chosen episode that uses every row of the table, printed step by step for the report
+# Result            number of failed checks
 # AI use            Claude Opus 5.5 (claude.ai), default settings
 
 # %% Settings
@@ -103,6 +105,19 @@ while not done:
 check('Always Work, request every time: deliver, deliver, fail, stop',
       rewards == [6.0, 6.0, -10.0], f'-> rewards {rewards}, total {sum(rewards):+g}')
 
+try:
+    env.step(WAIT)                               # the episode above has ended
+    refused = False
+except RuntimeError:
+    refused = True
+check('A step after the episode has ended is refused', refused)
+try:
+    RobotEnv().reset()                           # no generator and no request sequence
+    refused = False
+except ValueError:
+    refused = True
+check('Fresh draws without a random generator are refused', refused)
+
 
 # %% Request draws
 # Wait never ends an episode early, so every one of the 12 requests is drawn.
@@ -132,6 +147,22 @@ for name, R in (('fresh draws', fresh), ('replayed sequences', replayed)):
     se_step = np.sqrt(P_REQUEST * (1 - P_REQUEST) / n_episodes)
     check(f'{name}: same rate at every decision', np.all(np.abs(by_step - P_REQUEST) < 3 * se_step),
           f'-> {np.round(by_step, 3)}')
+
+# Random actions: the request at the next decision must not depend on the action just taken.
+rng = np.random.default_rng(CHECK_SEED + 2)
+env = RobotEnv(rng=rng)
+after = {WORK: [], CHARGE: [], WAIT: []}
+for _ in range(n_episodes):
+    state, done = env.reset(), False
+    while not done:
+        action = int(rng.integers(3))
+        state, _, done, _ = env.step(action)
+        if not done:
+            after[action].append(state[1])
+rates = {ACTION_NAMES[a]: np.mean(v) for a, v in after.items()}
+ok = all(abs(np.mean(v) - P_REQUEST) < 3 * np.sqrt(P_REQUEST * (1 - P_REQUEST) / len(v)) for v in after.values())
+check('fresh draws: request rate the same after Work, Charge and Wait', ok,
+      '-> ' + ', '.join(f'{k} {v:.4f}' for k, v in rates.items()))
 
 
 # %% Battery values

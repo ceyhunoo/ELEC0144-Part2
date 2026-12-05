@@ -1,0 +1,375 @@
+{
+  "test_objects": [
+    "bowl_6",
+    "coffee_mug_5",
+    "food_can_3",
+    "plate_7",
+    "soda_can_2",
+    "water_bottle_7"
+  ],
+  "test_frames": 837,
+  "validation_runs": {
+    "resnet18_finetune_s2026": {
+      "model": "resnet18",
+      "mode": "finetune",
+      "best_epoch": 2,
+      "val_accuracy": 0.9094707520891365,
+      "val_balanced_accuracy": 0.8633410072854263,
+      "chosen": true
+    },
+    "resnet18_frozen_s2026": {
+      "model": "resnet18",
+      "mode": "frozen",
+      "best_epoch": 2,
+      "val_accuracy": 0.8767409470752089,
+      "val_balanced_accuracy": 0.848643300509626,
+      "chosen": false
+    },
+    "mobilenet_v2_finetune_s2026": {
+      "model": "mobilenet_v2",
+      "mode": "finetune",
+      "best_epoch": 2,
+      "val_accuracy": 0.9505571030640668,
+      "val_balanced_accuracy": 0.9425936123348017,
+      "chosen": true
+    },
+    "mobilenet_v2_frozen_s2026": {
+      "model": "mobilenet_v2",
+      "mode": "frozen",
+      "best_epoch": 1,
+      "val_accuracy": 0.8864902506963789,
+      "val_balanced_accuracy": 0.8354600559046057,
+      "chosen": false
+    }
+  },
+  "resnet18": {
+    "run": "resnet18_finetune_s2026",
+    "best_epoch": 2,
+    "val_balanced_accuracy": 0.8633410072854263,
+    "val_accuracy": 0.9094707520891365,
+    "val_recall": {
+      "bowl": 0.5179,
+      "coffee_mug": 1.0,
+      "plate": 0.674,
+      "food_can": 1.0,
+      "soda_can": 0.9918,
+      "water_bottle": 0.9964
+    },
+    "mean_confidence_right": 0.967534601688385,
+    "mean_confidence_wrong": 0.8001912832260132,
+    "threshold_0.9_wrong_accepted": 0.41,
+    "threshold_0.9_right_rejected": 0.10583446404341927,
+    "test_accuracy": 0.8805256869772998,
+    "test_balanced_accuracy": 0.8820376142506513,
+    "test_recall": {
+      "bowl": 0.9873,
+      "coffee_mug": 1.0,
+      "plate": 0.305,
+      "food_can": 1.0,
+      "soda_can": 1.0,
+      "water_bottle": 1.0
+    },
+    "test_confusion": [
+      [
+        155,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        108,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        98,
+        0,
+        43,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        158,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        118,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        155
+      ]
+    ],
+    "objects_right_by_majority_vote": 5,
+    "per_object": {
+      "bowl_6": {
+        "true": "bowl",
+        "majority_vote": "bowl",
+        "share_correct": 0.9872611464968153,
+        "frames": 157,
+        "share_correct_per_video": {
+          "1": 1.0,
+          "2": 0.9636363636363636,
+          "4": 1.0
+        }
+      },
+      "coffee_mug_5": {
+        "true": "coffee_mug",
+        "majority_vote": "coffee_mug",
+        "share_correct": 1.0,
+        "frames": 108,
+        "share_correct_per_video": {
+          "1": 1.0,
+          "2": 1.0,
+          "4": 1.0
+        }
+      },
+      "food_can_3": {
+        "true": "food_can",
+        "majority_vote": "food_can",
+        "share_correct": 1.0,
+        "frames": 158,
+        "share_correct_per_video": {
+          "1": 1.0,
+          "2": 1.0,
+          "4": 1.0
+        }
+      },
+      "plate_7": {
+        "true": "plate",
+        "majority_vote": "bowl",
+        "share_correct": 0.3049645390070922,
+        "frames": 141,
+        "share_correct_per_video": {
+          "1": 0.08888888888888889,
+          "2": 0.08333333333333333,
+          "4": 0.7291666666666666
+        }
+      },
+      "soda_can_2": {
+        "true": "soda_can",
+        "majority_vote": "soda_can",
+        "share_correct": 1.0,
+        "frames": 118,
+        "share_correct_per_video": {
+          "1": 1.0,
+          "2": 1.0,
+          "4": 1.0
+        }
+      },
+      "water_bottle_7": {
+        "true": "water_bottle",
+        "majority_vote": "water_bottle",
+        "share_correct": 1.0,
+        "frames": 155,
+        "share_correct_per_video": {
+          "1": 1.0,
+          "2": 1.0,
+          "4": 1.0
+        }
+      }
+    },
+    "test_accuracy_per_video": {
+      "1": 0.8481481481481481,
+      "2": 0.8327272727272728,
+      "4": 0.9554794520547946
+    },
+    "parameters": 11179590,
+    "size_MB_float32": 44.71836,
+    "GMACs_per_image": 1.813564416,
+    "ms_per_image_1_thread": 53.754557000019076,
+    "ms_per_image_1_thread_range": [
+      49.857527000000346,
+      59.42033549999337
+    ]
+  },
+  "mobilenet_v2": {
+    "run": "mobilenet_v2_finetune_s2026",
+    "best_epoch": 2,
+    "val_balanced_accuracy": 0.9425936123348017,
+    "val_accuracy": 0.9505571030640668,
+    "val_recall": {
+      "bowl": 0.9375,
+      "coffee_mug": 1.0,
+      "plate": 0.7181,
+      "food_can": 1.0,
+      "soda_can": 1.0,
+      "water_bottle": 1.0
+    },
+    "mean_confidence_right": 0.9636327028274536,
+    "mean_confidence_wrong": 0.8591298460960388,
+    "threshold_0.9_wrong_accepted": 0.5494505494505495,
+    "threshold_0.9_right_rejected": 0.10991957104557641,
+    "test_accuracy": 0.8912783751493429,
+    "test_balanced_accuracy": 0.8932782219812982,
+    "test_recall": {
+      "bowl": 0.9554,
+      "coffee_mug": 1.0,
+      "plate": 0.4043,
+      "food_can": 1.0,
+      "soda_can": 1.0,
+      "water_bottle": 1.0
+    },
+    "test_confusion": [
+      [
+        150,
+        7,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        108,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        84,
+        0,
+        57,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        158,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        118,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        155
+      ]
+    ],
+    "objects_right_by_majority_vote": 5,
+    "per_object": {
+      "bowl_6": {
+        "true": "bowl",
+        "majority_vote": "bowl",
+        "share_correct": 0.9554140127388535,
+        "frames": 157,
+        "share_correct_per_video": {
+          "1": 0.9795918367346939,
+          "2": 0.9090909090909091,
+          "4": 0.9811320754716981
+        }
+      },
+      "coffee_mug_5": {
+        "true": "coffee_mug",
+        "majority_vote": "coffee_mug",
+        "share_correct": 1.0,
+        "frames": 108,
+        "share_correct_per_video": {
+          "1": 1.0,
+          "2": 1.0,
+          "4": 1.0
+        }
+      },
+      "food_can_3": {
+        "true": "food_can",
+        "majority_vote": "food_can",
+        "share_correct": 1.0,
+        "frames": 158,
+        "share_correct_per_video": {
+          "1": 1.0,
+          "2": 1.0,
+          "4": 1.0
+        }
+      },
+      "plate_7": {
+        "true": "plate",
+        "majority_vote": "bowl",
+        "share_correct": 0.40425531914893614,
+        "frames": 141,
+        "share_correct_per_video": {
+          "1": 1.0,
+          "2": 0.25,
+          "4": 0.0
+        }
+      },
+      "soda_can_2": {
+        "true": "soda_can",
+        "majority_vote": "soda_can",
+        "share_correct": 1.0,
+        "frames": 118,
+        "share_correct_per_video": {
+          "1": 1.0,
+          "2": 1.0,
+          "4": 1.0
+        }
+      },
+      "water_bottle_7": {
+        "true": "water_bottle",
+        "majority_vote": "water_bottle",
+        "share_correct": 1.0,
+        "frames": 155,
+        "share_correct_per_video": {
+          "1": 1.0,
+          "2": 1.0,
+          "4": 1.0
+        }
+      }
+    },
+    "test_accuracy_per_video": {
+      "1": 0.9962962962962963,
+      "2": 0.850909090909091,
+      "4": 0.8321917808219178
+    },
+    "parameters": 2231558,
+    "size_MB_float32": 8.926232,
+    "GMACs_per_image": 0.299501952,
+    "ms_per_image_1_thread": 22.553966500026945,
+    "ms_per_image_1_thread_range": [
+      19.75710650000906,
+      26.06294899999284
+    ]
+  },
+  "hardware": {
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+    "threads_available": 2,
+    "torch": "2.15.0+cu132"
+  },
+  "speed_ratio_resnet18_over_mobilenet_v2": {
+    "median": 2.3222324219394146,
+    "min": 2.097292865823606,
+    "max": 2.727955215142711
+  }
+}

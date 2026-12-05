@@ -27,7 +27,8 @@ REWARD_CHARGE = -1.0    # Charge (the 4d exploration changes this to -4)
 REWARD_WAIT = -0.2      # Wait, request or not
 
 # Evaluation request sequences (Task 4c). They come from their own seed, so they are
-# never the random draws the agent was trained on (training uses a different generator).
+# never the random draws the agent was trained on. Q-learning training must use another seed:
+# a generator seeded with 2026 and drawn one request at a time gives exactly these sequences.
 N_EVAL = 10000
 EVAL_SEED = 2026
 
@@ -54,10 +55,14 @@ class RobotEnv:
         requests: None  -> draw every request fresh from self.rng (70% chance each)
                   array -> 12 values of 0/1, request for decision 1, 2, ..., 12 (replayed)
         Out: the first state."""
+        if requests is None and self.rng is None:
+            raise ValueError('fresh request draws need RobotEnv(rng=np.random.default_rng(seed)); '
+                             'otherwise pass a 12-value request sequence to reset()')
         self.requests = None if requests is None else np.asarray(requests, dtype=int)
         self.battery = BATTERY_MAX
         self.decisions_left = N_DECISIONS
         self.t = 0                                  # index of the current decision, 0..11
+        self.done = False
         self.request = self._draw_request()
         return self.state()
 
@@ -76,6 +81,8 @@ class RobotEnv:
         In:  action, WORK / CHARGE / WAIT.
         Out: next_state (None when the episode has ended), reward, done, event.
              event names what happened: 'delivery', 'fail', 'idle work', 'charge' or 'wait'."""
+        if self.done:
+            raise RuntimeError('the episode has ended; call reset() first')
         b, r = self.battery, self.request
         failed = False
 
@@ -99,6 +106,7 @@ class RobotEnv:
         self.decisions_left -= 1                    # every action uses one decision
         self.t += 1
         done = failed or self.decisions_left == 0
+        self.done = done
         if done:
             return None, reward, True, event
         # The current request has expired whether or not it was served; the next

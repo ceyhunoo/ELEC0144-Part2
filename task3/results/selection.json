@@ -1,0 +1,4 @@
+{
+  "resnet18": "resnet18_finetune_s2026",
+  "mobilenet_v2": "mobilenet_v2_finetune_s2026"
+}
