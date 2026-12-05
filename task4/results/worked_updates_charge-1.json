@@ -1,0 +1,54 @@
+{
+  "settings": {
+    "n_episodes": 50000,
+    "alpha": 0.1,
+    "gamma": 1.0,
+    "eps_max": 1.0,
+    "eps_min": 0.01,
+    "decay": 1e-05
+  },
+  "seed": 1,
+  "episode": 500,
+  "continuing": {
+    "state": [
+      4,
+      1,
+      12
+    ],
+    "action": 0,
+    "reward": 6.0,
+    "next_state": [
+      2,
+      1,
+      11
+    ],
+    "done": false,
+    "old_q": 5.166727797216422,
+    "best_next_q": 1.1400000000000001,
+    "target": 7.140000000000001,
+    "error": 1.973272202783579,
+    "new_q": 5.364055017494779,
+    "epsilon": 0.942953110726729,
+    "step": 5935,
+    "explored": false
+  },
+  "ending": {
+    "state": [
+      0,
+      1,
+      4
+    ],
+    "action": 0,
+    "reward": -10.0,
+    "next_state": null,
+    "done": true,
+    "old_q": -3.439,
+    "best_next_q": 0.0,
+    "target": -10.0,
+    "error": -6.561,
+    "new_q": -4.0951,
+    "epsilon": 0.9428784774632413,
+    "step": 5943,
+    "explored": true
+  }
+}

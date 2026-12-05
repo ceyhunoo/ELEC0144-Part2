@@ -1,0 +1,16 @@
+{
+  "charge_reward": -1.0,
+  "gamma": 1.0,
+  "reachable_states": 66,
+  "mean_abs_q_error": 0.21584201057533117,
+  "max_abs_q_error": 2.142701642713411,
+  "entries": 198,
+  "fewest_updates_of_an_entry": 190,
+  "mean_abs_value_error": 0.17023381045457198,
+  "max_abs_value_error": 0.733599932325415,
+  "greedy_action_is_optimal_share": 1.0,
+  "states_with_other_action": [],
+  "expected_reward_rule_based": 28.562924834464003,
+  "expected_reward_learned": 31.828636920389798,
+  "expected_reward_best_possible": 31.828636920389798
+}

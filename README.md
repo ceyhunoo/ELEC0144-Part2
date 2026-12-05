@@ -33,15 +33,26 @@ read by `evaluate.py`, `figures.py` and `demo.py`, never by `train.py`.
 `demo.py` opens a figure window at the end, so run it where a display is available.
 
 ## Task 4: commands
+Run in this order from this folder (or from `task4/` without the `task4/` prefix). NumPy and Matplotlib only; no GPU.
 | Step | Command | Output |
 |---|---|---|
-| Environment checks (4a) | `uv run python task4/check_env.py` | 31 PASS lines and the example episode |
+| Environment checks (4a) | `uv run python task4/check_env.py` | 31 PASS lines and the example episode (Table 3) |
 | Rule-based controller (4c) | `uv run python task4/rule_based.py` | the 4c measures on the 10,000 evaluation sequences |
+| Q-learning training (4b), about 10 s | `uv run python task4/train_agent.py` | `task4/results/q_table_charge-1.npy`, visit counts, `history_`, `curve_` and `worked_updates_charge-1.json`; prints the learned policy and the two worked updates |
+| Settings study (4b), about five minutes | `uv run python task4/settings_study.py` | `task4/results/settings_study.csv` (validation sequences, seed 1000) |
+| Check against exact Q-values (4b) | `uv run python task4/exact_check.py` | `task4/results/exact_check_charge-1.json` |
+| Comparison (4c), viva demo, about 1 s | `uv run python task4/compare.py` | Table 4, paired difference, states where the controllers differ; `comparison_charge-1.json` |
+| Figure 5 of the report | `uv run python task4/figures.py` | `task4/results/fig_task4_charge-1.png` |
+
+Seeds: training 1, validation 1000, evaluation 2026 (`q_agent.py` asserts they differ). Training is deterministic for a given
+NumPy version, so `train_agent.py` reproduces the saved Q-table. For 4d, add `--charge-reward -4` to `train_agent.py`,
+`exact_check.py` and `compare.py` (not yet done).
 
 ## Layout
 - `task3/`: `t3_common.py` (shared data, image preparation, models, metrics), `make_split.py`, `train.py`, `evaluate.py`,
   `figures.py`, `demo.py`, `show_classes.py`; `models/` saved networks; `results/` histories, test results and figures
-- `task4/`: `robot_env.py` (environment), `check_env.py`, `rule_based.py`
+- `task4/`: `robot_env.py` (environment), `check_env.py`, `rule_based.py`, `q_agent.py` (Q-table, epsilon-greedy, update,
+  training), `train_agent.py`, `settings_study.py`, `exact_check.py`, `compare.py`, `figures.py`; `results/` saved Q-tables and results
 - `splits/`: the frozen Task 3 split
 - `data/`: dataset and ImageNet weights, downloaded by each member; ignored by git
 
