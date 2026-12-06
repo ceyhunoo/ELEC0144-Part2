@@ -1,0 +1,150 @@
+{
+  "charge_reward": -4.0,
+  "n_sequences": 10000,
+  "seed": 2026,
+  "summary": {
+    "rule-based": {
+      "avg_total_reward": 16.25442,
+      "reward_standard_error": 0.0317688081626807,
+      "deliveries_per_episode": 5.5302,
+      "charges_per_episode": 4.1139,
+      "failure_percent": 0.0,
+      "waits_per_episode": 2.3559,
+      "idle_works_per_episode": 0.0,
+      "missed_requests_per_episode": 2.8829,
+      "charges_with_request_waiting_per_episode": 2.8829,
+      "charges_on_last_decision_per_episode": 0.4072
+    },
+    "Q-learning (epsilon = 0)": {
+      "avg_total_reward": 18.470319999999997,
+      "reward_standard_error": 0.01979900779915456,
+      "deliveries_per_episode": 5.6205,
+      "charges_per_episode": 3.6781,
+      "failure_percent": 0.0,
+      "waits_per_episode": 2.7014,
+      "idle_works_per_episode": 0.0,
+      "missed_requests_per_episode": 2.7926,
+      "charges_with_request_waiting_per_episode": 1.8544,
+      "charges_on_last_decision_per_episode": 0.0
+    }
+  },
+  "paired": {
+    "mean_difference": 2.215900000000001,
+    "standard_error": 0.02881047940198735,
+    "agent_better_share": 0.5789,
+    "same_share": 0.2785,
+    "rule_based_better_share": 0.1426
+  },
+  "differences": [
+    {
+      "state": [
+        0,
+        1,
+        1
+      ],
+      "agent": "Wait",
+      "rule_based": "Charge",
+      "times_met_by_agent": 5838
+    },
+    {
+      "state": [
+        0,
+        1,
+        2
+      ],
+      "agent": "Wait",
+      "rule_based": "Charge",
+      "times_met_by_agent": 3544
+    },
+    {
+      "state": [
+        0,
+        0,
+        1
+      ],
+      "agent": "Wait",
+      "rule_based": "Charge",
+      "times_met_by_agent": 2498
+    },
+    {
+      "state": [
+        2,
+        0,
+        9
+      ],
+      "agent": "Charge",
+      "rule_based": "Wait",
+      "times_met_by_agent": 2103
+    },
+    {
+      "state": [
+        2,
+        0,
+        11
+      ],
+      "agent": "Charge",
+      "rule_based": "Wait",
+      "times_met_by_agent": 2093
+    },
+    {
+      "state": [
+        2,
+        0,
+        7
+      ],
+      "agent": "Charge",
+      "rule_based": "Wait",
+      "times_met_by_agent": 2009
+    },
+    {
+      "state": [
+        2,
+        0,
+        5
+      ],
+      "agent": "Charge",
+      "rule_based": "Wait",
+      "times_met_by_agent": 1887
+    },
+    {
+      "state": [
+        0,
+        0,
+        2
+      ],
+      "agent": "Wait",
+      "rule_based": "Charge",
+      "times_met_by_agent": 1372
+    },
+    {
+      "state": [
+        2,
+        0,
+        6
+      ],
+      "agent": "Charge",
+      "rule_based": "Wait",
+      "times_met_by_agent": 820
+    },
+    {
+      "state": [
+        2,
+        0,
+        8
+      ],
+      "agent": "Charge",
+      "rule_based": "Wait",
+      "times_met_by_agent": 737
+    },
+    {
+      "state": [
+        2,
+        0,
+        10
+      ],
+      "agent": "Charge",
+      "rule_based": "Wait",
+      "times_met_by_agent": 676
+    }
+  ]
+}

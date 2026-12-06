@@ -8,7 +8,8 @@
 # Q-learning update  q_update(): Q <- Q + alpha (target - Q); target = r + gamma max Q(next state),
 #                    or the reward alone on the step that ends the episode
 # Greedy controller  greedy_controller(): the learned policy with epsilon = 0, used for evaluation
-# Training           train(): episodes with fresh requests; one action and one update per decision
+# Training           train(): episodes with fresh requests; one action and one update per decision; can record
+#                    the greedy action in chosen states after every episode (used in 4d)
 # AI use             Claude Opus 5.5 (claude.ai), default settings
 
 # %% Settings
@@ -22,9 +23,9 @@ N_ACTIONS = 3                                         # Work 0, Charge 1, Wait 2
 Q_SHAPE = (BATTERY_MAX + 1, 2, N_DECISIONS, N_ACTIONS)  # 5 x 2 x 12 states, 3 actions
 
 SETTINGS = {
-    'n_episodes': 50000,  # the policy settles within about 7,000 episodes; the rest lets epsilon fall to 1.3%
-                          # and updates every reachable entry at least 190 times, so the Q-values, not only the
-                          # policy, come close to their true values (exact_check.py); 20,000 did worse
+    'n_episodes': 50000,  # at charge -1 the policy settles within about 7,000 episodes; the rest lets epsilon
+                          # fall to 1.3% and updates every reachable entry at least 190 times, so the Q-values, not
+                          # only the policy, come close to their true values (exact_check.py); 20,000 did worse
                           # (settings_study.py)
     'alpha': 0.1,         # step size: each update moves Q a tenth of the way to its target, so one
                           # unrepresentative random request does not overwrite the estimate (Lecture 8)
@@ -105,13 +106,16 @@ def greedy_controller(Q):
 
 # %% Training
 def train(n_episodes, alpha, gamma, eps_max, eps_min, decay, seed, charge_reward=-1.0,
-          val_sequences=None, val_every=1000, record_episode=None):
+          val_sequences=None, val_every=1000, record_episode=None, watch_states=()):
     """Tabular Q-learning in the delivery-robot environment.
     Requests are drawn fresh in every episode from a generator seeded with [seed, 0]; the agent's
     random choices use a second generator seeded with [seed, 1]. The seed must not be EVAL_SEED.
     val_sequences: request sequences on which the greedy policy is scored every val_every episodes
                    (the learning curve); they are never used for updates.
     record_episode: number of one episode whose updates are all kept, for the worked examples.
+    watch_states: states whose greedy action is written into the history after every episode (4d uses
+                  this to see how often the policy changes there); it draws no random numbers, so the
+                  Q-table is the same with or without it.
     Out: Q-table, visit counts (updates of each entry), per-episode history, validation curve,
          recorded updates. The history counts the episodes that ended in a failure: exploring has a cost."""
     assert seed != EVAL_SEED, 'the evaluation sequences must not be used for training'
@@ -137,6 +141,8 @@ def train(n_episodes, alpha, gamma, eps_max, eps_min, decay, seed, charge_reward
             state = next_state
         history.append({'episode': episode, 'total_reward': total, 'epsilon': epsilon, 'explored': explored,
                         'failed': int(event == 'fail')})
+        for s in watch_states:
+            history[-1][f'greedy {s}'] = int(np.argmax(Q[q_index(s)]))
         if val_sequences is not None and (episode % val_every == 0 or episode == 1):
             scores = evaluate(greedy_controller(Q), val_sequences, charge_reward)
             curve.append({'episode': episode, 'val_avg_reward': float(scores['reward'].mean()),

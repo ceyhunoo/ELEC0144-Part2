@@ -51,16 +51,21 @@ Run in this order from this folder (or from `task4/` without the `task4/` prefix
 | Check against exact Q-values (4b) | `uv run python task4/exact_check.py` | `task4/results/exact_check_charge-1.json` |
 | Comparison (4c), viva demo, about 1 s | `uv run python task4/compare.py` | Table 4, paired difference, states where the controllers differ; `comparison_charge-1.json` |
 | Figure 5 of the report | `uv run python task4/figures.py` | `task4/results/fig_task4_charge-1.png` |
+| 4d: retrained agent (charge -4), about 10 s | `uv run python task4/train_agent.py --charge-reward -4`<br>`uv run python task4/exact_check.py --charge-reward -4`<br>`uv run python task4/compare.py --charge-reward -4` | `q_table_charge-4.npy` and the other `_charge-4` files, `exact_check_charge-4.json`, `comparison_charge-4.json` |
+| 4d: kept vs retrained agent, 20 seeds, Fig. 7, about five minutes | `uv run python task4/charge_cost.py` | `task4/results/charge_cost.json`, `fig_task4d.png` |
+| 4d: learning curve and policy of the retrained agent (not in the report) | `uv run python task4/figures.py --charge-reward -4` | `task4/results/fig_task4_charge-4.png` |
 
 Seeds: training 1, validation 1000, evaluation 2026 (`q_agent.py` asserts they differ). Training is deterministic for a given
-NumPy version, so `train_agent.py` reproduces the saved Q-table. For 4d, add `--charge-reward -4` to `train_agent.py`,
-`exact_check.py` and `compare.py` (not yet done).
+NumPy version, so `train_agent.py` reproduces the saved Q-table; `charge_cost.py` checks that its seed-1 runs
+match the saved tables. `charge_cost.py` reads results of the rows above (both Q-tables and visit counts,
+`comparison_charge-1.json`, `exact_check_charge-1.json`), so run those first.
 
 ## Layout
 - `task3/`: `t3_common.py` (shared data, image and depth preparation, models, metrics), `make_split.py`, `train.py`,
   `evaluate.py`, `figures.py`, `demo.py`, `show_classes.py`, `depth_experiment.py`, `depth_figures.py`; `models/` saved networks; `results/` histories, test results and figures
 - `task4/`: `robot_env.py` (environment), `check_env.py`, `rule_based.py`, `q_agent.py` (Q-table, epsilon-greedy, update,
-  training), `train_agent.py`, `settings_study.py`, `exact_check.py`, `compare.py`, `figures.py`; `results/` saved Q-tables and results
+  training), `train_agent.py`, `settings_study.py`, `exact_check.py`, `compare.py`, `figures.py`, `charge_cost.py` (4d);
+  `results/` saved Q-tables and results
 - `splits/`: the frozen Task 3 split
 - `data/`: dataset and ImageNet weights, downloaded by each member; ignored by git
 
@@ -71,7 +76,8 @@ NumPy version, so `train_agent.py` reproduces the saved Q-table. For 4d, add `--
 - Task 4: environment and Q-learning written by us, no RL toolbox or ready-made agent. Both controllers are compared
   on the same request sequences, none used in training, with epsilon = 0.
 - 3d and 4d: write down the question and every member's prediction before anyone looks at the results. For 3d
-  the runs were made first and their results left unopened until the predictions were written.
+  the runs were made first and their results left unopened until the predictions were written; for 4d the
+  predictions were written before anyone in the group saw the results.
 - Every code file starts with a code map; its last line names the AI tool used (or "none").
   The report says which AI tools were used, for what, and how their output was checked.
 - Nothing shared with other groups.

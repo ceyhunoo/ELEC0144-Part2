@@ -1,0 +1,1629 @@
+{
+  "charge_reward_old": -1.0,
+  "charge_reward_new": -4.0,
+  "settings": {
+    "n_episodes": 50000,
+    "alpha": 0.1,
+    "gamma": 1.0,
+    "eps_max": 1.0,
+    "eps_min": 0.01,
+    "decay": 1e-05
+  },
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+  ],
+  "best_policy_changes": [
+    {
+      "state": [
+        2,
+        0,
+        3
+      ],
+      "best_at_old": "Charge",
+      "best_at_new": "Wait",
+      "q_star_new": [
+        3.242,
+        4.28,
+        5.042
+      ],
+      "charge_minus_wait_old": 2.2380000000000004,
+      "charge_minus_wait_new": -0.7619999999999996
+    }
+  ],
+  "exact_best_new": 18.808071450281798,
+  "exact_old_best_policy_under_new": 18.6670626903898,
+  "most_retraining_can_gain": 0.14100875989199935,
+  "smallest_gap_old": 0.7999999999999998,
+  "smallest_gap_new": 0.437167800000001,
+  "summary_new": {
+    "rule-based": {
+      "avg_total_reward": 16.25442,
+      "reward_standard_error": 0.0317688081626807,
+      "deliveries_per_episode": 5.5302,
+      "charges_per_episode": 4.1139,
+      "waits_per_episode": 2.3559,
+      "missed_requests_per_episode": 2.8829,
+      "failure_percent": 0.0,
+      "charges_with_request_waiting_per_episode": 2.8829,
+      "charges_on_last_decision_per_episode": 0.4072,
+      "exact_expected_reward": 16.237783687264
+    },
+    "kept (trained at -1)": {
+      "avg_total_reward": 18.66902,
+      "reward_standard_error": 0.0327291176702695,
+      "deliveries_per_episode": 6.0863,
+      "charges_per_episode": 4.3858,
+      "waits_per_episode": 1.5279,
+      "missed_requests_per_episode": 2.3268,
+      "failure_percent": 0.0,
+      "charges_with_request_waiting_per_episode": 2.1616,
+      "charges_on_last_decision_per_episode": 0.0,
+      "exact_expected_reward": 18.6670626903898
+    },
+    "retrained (trained at -4)": {
+      "avg_total_reward": 18.470319999999997,
+      "reward_standard_error": 0.01979900779915456,
+      "deliveries_per_episode": 5.6205,
+      "charges_per_episode": 3.6781,
+      "waits_per_episode": 2.7014,
+      "missed_requests_per_episode": 2.7926,
+      "failure_percent": 0.0,
+      "charges_with_request_waiting_per_episode": 1.8544,
+      "charges_on_last_decision_per_episode": 0.0,
+      "exact_expected_reward": 18.4758975200482
+    },
+    "best policy at -4 (exact)": {
+      "avg_total_reward": 18.81632,
+      "reward_standard_error": 0.028397767677775448,
+      "deliveries_per_episode": 5.9952,
+      "charges_per_episode": 4.1984,
+      "waits_per_episode": 1.8064,
+      "missed_requests_per_episode": 2.4179,
+      "failure_percent": 0.0,
+      "charges_with_request_waiting_per_episode": 2.1616,
+      "charges_on_last_decision_per_episode": 0.0,
+      "exact_expected_reward": 18.808071450281798
+    }
+  },
+  "paired": {
+    "retrained minus kept": {
+      "mean_difference": -0.19869999999999918,
+      "standard_error": 0.024773324418823486,
+      "first_better_share": 0.2419,
+      "same_share": 0.2923,
+      "second_better_share": 0.4658
+    },
+    "retrained minus rule-based": {
+      "mean_difference": 2.215900000000001,
+      "standard_error": 0.02881047940198735,
+      "first_better_share": 0.5789,
+      "same_share": 0.2785,
+      "second_better_share": 0.1426
+    },
+    "kept minus rule-based": {
+      "mean_difference": 2.4146,
+      "standard_error": 0.03185693284698076,
+      "first_better_share": 0.5396,
+      "same_share": 0.3893,
+      "second_better_share": 0.0711
+    },
+    "best at -4 minus rule-based": {
+      "mean_difference": 2.5619,
+      "standard_error": 0.026840388962307622,
+      "first_better_share": 0.5837,
+      "same_share": 0.4003,
+      "second_better_share": 0.016
+    },
+    "best at -4 minus kept": {
+      "mean_difference": 0.14730000000000015,
+      "standard_error": 0.013761540938459622,
+      "first_better_share": 0.0963,
+      "same_share": 0.8126,
+      "second_better_share": 0.0911
+    }
+  },
+  "lead_over_rule_based": {
+    "at -1, agent trained at -1 (Task 4c)": {
+      "evaluation": 3.2303,
+      "exact": 3.265712085925795
+    },
+    "at -4, kept agent": {
+      "evaluation": 2.4146,
+      "exact": 2.4292790031257994
+    },
+    "at -4, best policy": {
+      "evaluation": 2.5619,
+      "exact": 2.5702877630177987
+    },
+    "at -4, retrained agent": {
+      "evaluation": 2.215900000000001,
+      "exact": 2.238113832784201
+    }
+  },
+  "kept_extra_charges_cost": 0.8156999999999988,
+  "kept_vs_retrained": [
+    {
+      "state": [
+        0,
+        0,
+        2
+      ],
+      "kept": "Charge",
+      "retrained": "Wait",
+      "best_at_new": [
+        "Charge"
+      ],
+      "retrained_is_best_at_new": false,
+      "times_met_by_kept": 1177,
+      "times_met_by_retrained": 1372
+    },
+    {
+      "state": [
+        0,
+        1,
+        2
+      ],
+      "kept": "Charge",
+      "retrained": "Wait",
+      "best_at_new": [
+        "Charge"
+      ],
+      "retrained_is_best_at_new": false,
+      "times_met_by_kept": 3072,
+      "times_met_by_retrained": 3544
+    },
+    {
+      "state": [
+        2,
+        0,
+        3
+      ],
+      "kept": "Charge",
+      "retrained": "Wait",
+      "best_at_new": [
+        "Wait"
+      ],
+      "retrained_is_best_at_new": true,
+      "times_met_by_kept": 1874,
+      "times_met_by_retrained": 2161
+    },
+    {
+      "state": [
+        2,
+        0,
+        4
+      ],
+      "kept": "Charge",
+      "retrained": "Wait",
+      "best_at_new": [
+        "Charge"
+      ],
+      "retrained_is_best_at_new": false,
+      "times_met_by_kept": 954,
+      "times_met_by_retrained": 954
+    }
+  ],
+  "per_seed": [
+    {
+      "seed": 1,
+      "kept_value_new": 18.6670626903898,
+      "retrained_value_new": 18.4758975200482,
+      "kept_wrong_states_at_old": [],
+      "retrained_wrong_states_at_new": [
+        [
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          2,
+          0,
+          4
+        ]
+      ],
+      "retrained_wrong_actions": {
+        "(0, 0, 2)": "Wait",
+        "(0, 1, 2)": "Wait",
+        "(2, 0, 4)": "Wait"
+      },
+      "kept_wrong_loss": [],
+      "watched": {
+        "(0, 0, 2)": {
+          "switches": 85,
+          "best_greedy_share_last_10000": 0.0048
+        },
+        "(0, 1, 2)": {
+          "switches": 209,
+          "best_greedy_share_last_10000": 0.0707
+        },
+        "(2, 0, 4)": {
+          "switches": 79,
+          "best_greedy_share_last_10000": 0.7741
+        }
+      },
+      "retraining_gain": -0.1911651703415984,
+      "retrained_alpha_check_value_new": 18.5749073591218,
+      "retrained_alpha_check_wrong_states_at_new": [
+        [
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "seed": 2,
+      "kept_value_new": 18.6670626903898,
+      "retrained_value_new": 18.6448565864698,
+      "kept_wrong_states_at_old": [],
+      "retrained_wrong_states_at_new": [
+        [
+          0,
+          1,
+          2
+        ]
+      ],
+      "retrained_wrong_actions": {
+        "(0, 1, 2)": "Wait"
+      },
+      "kept_wrong_loss": [],
+      "watched": {
+        "(0, 0, 2)": {
+          "switches": 80,
+          "best_greedy_share_last_10000": 0.0694
+        },
+        "(0, 1, 2)": {
+          "switches": 211,
+          "best_greedy_share_last_10000": 0.0225
+        },
+        "(2, 0, 4)": {
+          "switches": 97,
+          "best_greedy_share_last_10000": 0.7525
+        }
+      },
+      "retraining_gain": -0.022206103919998554,
+      "retrained_alpha_check_value_new": 18.5749073591218,
+      "retrained_alpha_check_wrong_states_at_new": [
+        [
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "seed": 3,
+      "kept_value_new": 18.6670626903898,
+      "retrained_value_new": 18.4758975200482,
+      "kept_wrong_states_at_old": [],
+      "retrained_wrong_states_at_new": [
+        [
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          2,
+          0,
+          4
+        ]
+      ],
+      "retrained_wrong_actions": {
+        "(0, 0, 2)": "Wait",
+        "(0, 1, 2)": "Wait",
+        "(2, 0, 4)": "Wait"
+      },
+      "kept_wrong_loss": [],
+      "watched": {
+        "(0, 0, 2)": {
+          "switches": 84,
+          "best_greedy_share_last_10000": 0.0207
+        },
+        "(0, 1, 2)": {
+          "switches": 192,
+          "best_greedy_share_last_10000": 0.0286
+        },
+        "(2, 0, 4)": {
+          "switches": 88,
+          "best_greedy_share_last_10000": 0.379
+        }
+      },
+      "retraining_gain": -0.1911651703415984,
+      "retrained_alpha_check_value_new": 18.5749073591218,
+      "retrained_alpha_check_wrong_states_at_new": [
+        [
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "seed": 4,
+      "kept_value_new": 18.4785272594098,
+      "retrained_value_new": 18.5749073591218,
+      "kept_wrong_states_at_old": [
+        [
+          4,
+          0,
+          3
+        ]
+      ],
+      "retrained_wrong_states_at_new": [
+        [
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ]
+      ],
+      "retrained_wrong_actions": {
+        "(0, 0, 2)": "Wait",
+        "(0, 1, 2)": "Wait"
+      },
+      "kept_wrong_loss": [
+        {
+          "state": [
+            4,
+            0,
+            3
+          ],
+          "action": "Charge",
+          "loss_old": 0.8000000000000007,
+          "loss_new": 3.8000000000000007
+        }
+      ],
+      "watched": {
+        "(0, 0, 2)": {
+          "switches": 90,
+          "best_greedy_share_last_10000": 0.0137
+        },
+        "(0, 1, 2)": {
+          "switches": 170,
+          "best_greedy_share_last_10000": 0.0108
+        },
+        "(2, 0, 4)": {
+          "switches": 64,
+          "best_greedy_share_last_10000": 0.5972
+        }
+      },
+      "retraining_gain": 0.09638009971200034,
+      "retrained_alpha_check_value_new": 18.5749073591218,
+      "retrained_alpha_check_wrong_states_at_new": [
+        [
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "seed": 5,
+      "kept_value_new": 18.2868166104838,
+      "retrained_value_new": 18.5749073591218,
+      "kept_wrong_states_at_old": [
+        [
+          2,
+          0,
+          2
+        ]
+      ],
+      "retrained_wrong_states_at_new": [
+        [
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ]
+      ],
+      "retrained_wrong_actions": {
+        "(0, 0, 2)": "Wait",
+        "(0, 1, 2)": "Wait"
+      },
+      "kept_wrong_loss": [
+        {
+          "state": [
+            2,
+            0,
+            2
+          ],
+          "action": "Charge",
+          "loss_old": 0.7999999999999998,
+          "loss_new": 3.8
+        }
+      ],
+      "watched": {
+        "(0, 0, 2)": {
+          "switches": 96,
+          "best_greedy_share_last_10000": 0.0244
+        },
+        "(0, 1, 2)": {
+          "switches": 193,
+          "best_greedy_share_last_10000": 0.0439
+        },
+        "(2, 0, 4)": {
+          "switches": 80,
+          "best_greedy_share_last_10000": 0.9906
+        }
+      },
+      "retraining_gain": 0.2880907486379982,
+      "retrained_alpha_check_value_new": 18.5749073591218,
+      "retrained_alpha_check_wrong_states_at_new": [
+        [
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "seed": 6,
+      "kept_value_new": 18.6670626903898,
+      "retrained_value_new": 18.5749073591218,
+      "kept_wrong_states_at_old": [],
+      "retrained_wrong_states_at_new": [
+        [
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ]
+      ],
+      "retrained_wrong_actions": {
+        "(0, 0, 2)": "Wait",
+        "(0, 1, 2)": "Wait"
+      },
+      "kept_wrong_loss": [],
+      "watched": {
+        "(0, 0, 2)": {
+          "switches": 79,
+          "best_greedy_share_last_10000": 0.0346
+        },
+        "(0, 1, 2)": {
+          "switches": 193,
+          "best_greedy_share_last_10000": 0.0542
+        },
+        "(2, 0, 4)": {
+          "switches": 73,
+          "best_greedy_share_last_10000": 0.5225
+        }
+      },
+      "retraining_gain": -0.09215533126799968
+    },
+    {
+      "seed": 7,
+      "kept_value_new": 18.4869461262238,
+      "retrained_value_new": 18.4369921994482,
+      "kept_wrong_states_at_old": [
+        [
+          2,
+          0,
+          2
+        ]
+      ],
+      "retrained_wrong_states_at_new": [
+        [
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          2,
+          0,
+          4
+        ],
+        [
+          4,
+          0,
+          3
+        ]
+      ],
+      "retrained_wrong_actions": {
+        "(0, 0, 2)": "Wait",
+        "(0, 1, 2)": "Wait",
+        "(2, 0, 4)": "Wait",
+        "(4, 0, 3)": "Work"
+      },
+      "kept_wrong_loss": [
+        {
+          "state": [
+            2,
+            0,
+            2
+          ],
+          "action": "Work",
+          "loss_old": 1.7999999999999998,
+          "loss_new": 1.7999999999999998
+        }
+      ],
+      "watched": {
+        "(0, 0, 2)": {
+          "switches": 86,
+          "best_greedy_share_last_10000": 0.0049
+        },
+        "(0, 1, 2)": {
+          "switches": 187,
+          "best_greedy_share_last_10000": 0.0349
+        },
+        "(2, 0, 4)": {
+          "switches": 89,
+          "best_greedy_share_last_10000": 0.5954
+        }
+      },
+      "retraining_gain": -0.04995392677560062
+    },
+    {
+      "seed": 8,
+      "kept_value_new": 18.304107259409797,
+      "retrained_value_new": 18.5749073591218,
+      "kept_wrong_states_at_old": [
+        [
+          4,
+          0,
+          3
+        ],
+        [
+          4,
+          0,
+          9
+        ]
+      ],
+      "retrained_wrong_states_at_new": [
+        [
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ]
+      ],
+      "retrained_wrong_actions": {
+        "(0, 0, 2)": "Wait",
+        "(0, 1, 2)": "Wait"
+      },
+      "kept_wrong_loss": [
+        {
+          "state": [
+            4,
+            0,
+            3
+          ],
+          "action": "Charge",
+          "loss_old": 0.8000000000000007,
+          "loss_new": 3.8000000000000007
+        },
+        {
+          "state": [
+            4,
+            0,
+            9
+          ],
+          "action": "Charge",
+          "loss_old": 0.8000000000000007,
+          "loss_new": 3.8000000000000007
+        }
+      ],
+      "watched": {
+        "(0, 0, 2)": {
+          "switches": 62,
+          "best_greedy_share_last_10000": 0.0762
+        },
+        "(0, 1, 2)": {
+          "switches": 192,
+          "best_greedy_share_last_10000": 0.0104
+        },
+        "(2, 0, 4)": {
+          "switches": 56,
+          "best_greedy_share_last_10000": 0.9606
+        }
+      },
+      "retraining_gain": 0.2708000997120017
+    },
+    {
+      "seed": 9,
+      "kept_value_new": 18.6670626903898,
+      "retrained_value_new": 18.522325551526,
+      "kept_wrong_states_at_old": [],
+      "retrained_wrong_states_at_new": [
+        [
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          2,
+          0,
+          5
+        ]
+      ],
+      "retrained_wrong_actions": {
+        "(0, 0, 2)": "Wait",
+        "(0, 1, 2)": "Wait",
+        "(2, 0, 5)": "Wait"
+      },
+      "kept_wrong_loss": [],
+      "watched": {
+        "(0, 0, 2)": {
+          "switches": 91,
+          "best_greedy_share_last_10000": 0.0295
+        },
+        "(0, 1, 2)": {
+          "switches": 185,
+          "best_greedy_share_last_10000": 0.0675
+        },
+        "(2, 0, 4)": {
+          "switches": 66,
+          "best_greedy_share_last_10000": 0.9563
+        }
+      },
+      "retraining_gain": -0.14473713886379969
+    },
+    {
+      "seed": 10,
+      "kept_value_new": 18.6670626903898,
+      "retrained_value_new": 18.5749073591218,
+      "kept_wrong_states_at_old": [],
+      "retrained_wrong_states_at_new": [
+        [
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ]
+      ],
+      "retrained_wrong_actions": {
+        "(0, 0, 2)": "Wait",
+        "(0, 1, 2)": "Wait"
+      },
+      "kept_wrong_loss": [],
+      "watched": {
+        "(0, 0, 2)": {
+          "switches": 88,
+          "best_greedy_share_last_10000": 0.0102
+        },
+        "(0, 1, 2)": {
+          "switches": 193,
+          "best_greedy_share_last_10000": 0.0408
+        },
+        "(2, 0, 4)": {
+          "switches": 83,
+          "best_greedy_share_last_10000": 0.8248
+        }
+      },
+      "retraining_gain": -0.09215533126799968
+    },
+    {
+      "seed": 11,
+      "kept_value_new": 18.6670626903898,
+      "retrained_value_new": 18.4758975200482,
+      "kept_wrong_states_at_old": [],
+      "retrained_wrong_states_at_new": [
+        [
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          2,
+          0,
+          4
+        ]
+      ],
+      "retrained_wrong_actions": {
+        "(0, 0, 2)": "Wait",
+        "(0, 1, 2)": "Wait",
+        "(2, 0, 4)": "Wait"
+      },
+      "kept_wrong_loss": [],
+      "watched": {
+        "(0, 0, 2)": {
+          "switches": 74,
+          "best_greedy_share_last_10000": 0.006
+        },
+        "(0, 1, 2)": {
+          "switches": 231,
+          "best_greedy_share_last_10000": 0.0575
+        },
+        "(2, 0, 4)": {
+          "switches": 69,
+          "best_greedy_share_last_10000": 0.4475
+        }
+      },
+      "retraining_gain": -0.1911651703415984
+    },
+    {
+      "seed": 12,
+      "kept_value_new": 18.6670626903898,
+      "retrained_value_new": 18.5749073591218,
+      "kept_wrong_states_at_old": [],
+      "retrained_wrong_states_at_new": [
+        [
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ]
+      ],
+      "retrained_wrong_actions": {
+        "(0, 0, 2)": "Wait",
+        "(0, 1, 2)": "Wait"
+      },
+      "kept_wrong_loss": [],
+      "watched": {
+        "(0, 0, 2)": {
+          "switches": 56,
+          "best_greedy_share_last_10000": 0.013
+        },
+        "(0, 1, 2)": {
+          "switches": 226,
+          "best_greedy_share_last_10000": 0.02
+        },
+        "(2, 0, 4)": {
+          "switches": 68,
+          "best_greedy_share_last_10000": 1.0
+        }
+      },
+      "retraining_gain": -0.09215533126799968
+    },
+    {
+      "seed": 13,
+      "kept_value_new": 17.9268916583482,
+      "retrained_value_new": 18.5749073591218,
+      "kept_wrong_states_at_old": [
+        [
+          2,
+          0,
+          4
+        ],
+        [
+          2,
+          0,
+          8
+        ],
+        [
+          4,
+          0,
+          2
+        ],
+        [
+          4,
+          0,
+          3
+        ],
+        [
+          4,
+          0,
+          6
+        ],
+        [
+          4,
+          0,
+          7
+        ]
+      ],
+      "retrained_wrong_states_at_new": [
+        [
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ]
+      ],
+      "retrained_wrong_actions": {
+        "(0, 0, 2)": "Wait",
+        "(0, 1, 2)": "Wait"
+      },
+      "kept_wrong_loss": [
+        {
+          "state": [
+            2,
+            0,
+            4
+          ],
+          "action": "Wait",
+          "loss_old": 0.9113999999999969,
+          "loss_new": 0.6827999999999994
+        },
+        {
+          "state": [
+            2,
+            0,
+            8
+          ],
+          "action": "Wait",
+          "loss_old": 1.2014897999999974,
+          "loss_new": 0.9336528600000005
+        },
+        {
+          "state": [
+            4,
+            0,
+            2
+          ],
+          "action": "Work",
+          "loss_old": 1.7999999999999998,
+          "loss_new": 1.7999999999999998
+        },
+        {
+          "state": [
+            4,
+            0,
+            3
+          ],
+          "action": "Charge",
+          "loss_old": 0.8000000000000007,
+          "loss_new": 3.8000000000000007
+        },
+        {
+          "state": [
+            4,
+            0,
+            6
+          ],
+          "action": "Charge",
+          "loss_old": 0.8000000000000007,
+          "loss_new": 3.8000000000000007
+        },
+        {
+          "state": [
+            4,
+            0,
+            7
+          ],
+          "action": "Charge",
+          "loss_old": 0.8000000000000007,
+          "loss_new": 3.8000000000000007
+        }
+      ],
+      "watched": {
+        "(0, 0, 2)": {
+          "switches": 82,
+          "best_greedy_share_last_10000": 0.0123
+        },
+        "(0, 1, 2)": {
+          "switches": 181,
+          "best_greedy_share_last_10000": 0.0139
+        },
+        "(2, 0, 4)": {
+          "switches": 98,
+          "best_greedy_share_last_10000": 0.3796
+        }
+      },
+      "retraining_gain": 0.6480157007735983
+    },
+    {
+      "seed": 14,
+      "kept_value_new": 18.276232413886,
+      "retrained_value_new": 18.522325551526,
+      "kept_wrong_states_at_old": [
+        [
+          2,
+          0,
+          2
+        ],
+        [
+          2,
+          0,
+          4
+        ]
+      ],
+      "retrained_wrong_states_at_new": [
+        [
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          2,
+          0,
+          5
+        ]
+      ],
+      "retrained_wrong_actions": {
+        "(0, 0, 2)": "Wait",
+        "(0, 1, 2)": "Wait",
+        "(2, 0, 5)": "Wait"
+      },
+      "kept_wrong_loss": [
+        {
+          "state": [
+            2,
+            0,
+            2
+          ],
+          "action": "Charge",
+          "loss_old": 0.7999999999999998,
+          "loss_new": 3.8
+        },
+        {
+          "state": [
+            2,
+            0,
+            4
+          ],
+          "action": "Wait",
+          "loss_old": 0.9113999999999969,
+          "loss_new": 0.6827999999999994
+        }
+      ],
+      "watched": {
+        "(0, 0, 2)": {
+          "switches": 86,
+          "best_greedy_share_last_10000": 0.0274
+        },
+        "(0, 1, 2)": {
+          "switches": 158,
+          "best_greedy_share_last_10000": 0.0088
+        },
+        "(2, 0, 4)": {
+          "switches": 75,
+          "best_greedy_share_last_10000": 0.8905
+        }
+      },
+      "retraining_gain": 0.24609313763999907
+    },
+    {
+      "seed": 15,
+      "kept_value_new": 18.3995440738558,
+      "retrained_value_new": 18.5749073591218,
+      "kept_wrong_states_at_old": [
+        [
+          4,
+          0,
+          2
+        ]
+      ],
+      "retrained_wrong_states_at_new": [
+        [
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ]
+      ],
+      "retrained_wrong_actions": {
+        "(0, 0, 2)": "Wait",
+        "(0, 1, 2)": "Wait"
+      },
+      "kept_wrong_loss": [
+        {
+          "state": [
+            4,
+            0,
+            2
+          ],
+          "action": "Charge",
+          "loss_old": 0.7999999999999998,
+          "loss_new": 3.8
+        }
+      ],
+      "watched": {
+        "(0, 0, 2)": {
+          "switches": 95,
+          "best_greedy_share_last_10000": 0.0622
+        },
+        "(0, 1, 2)": {
+          "switches": 186,
+          "best_greedy_share_last_10000": 0.0643
+        },
+        "(2, 0, 4)": {
+          "switches": 118,
+          "best_greedy_share_last_10000": 0.9188
+        }
+      },
+      "retraining_gain": 0.17536328526599831
+    },
+    {
+      "seed": 16,
+      "kept_value_new": 18.0435311778562,
+      "retrained_value_new": 18.5749073591218,
+      "kept_wrong_states_at_old": [
+        [
+          2,
+          0,
+          4
+        ],
+        [
+          2,
+          0,
+          8
+        ],
+        [
+          4,
+          0,
+          3
+        ],
+        [
+          4,
+          0,
+          7
+        ],
+        [
+          4,
+          0,
+          10
+        ]
+      ],
+      "retrained_wrong_states_at_new": [
+        [
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ]
+      ],
+      "retrained_wrong_actions": {
+        "(0, 0, 2)": "Wait",
+        "(0, 1, 2)": "Wait"
+      },
+      "kept_wrong_loss": [
+        {
+          "state": [
+            2,
+            0,
+            4
+          ],
+          "action": "Wait",
+          "loss_old": 0.9113999999999969,
+          "loss_new": 0.6827999999999994
+        },
+        {
+          "state": [
+            2,
+            0,
+            8
+          ],
+          "action": "Wait",
+          "loss_old": 1.2014897999999974,
+          "loss_new": 0.9336528600000005
+        },
+        {
+          "state": [
+            4,
+            0,
+            3
+          ],
+          "action": "Work",
+          "loss_old": 1.8000000000000007,
+          "loss_new": 1.8000000000000007
+        },
+        {
+          "state": [
+            4,
+            0,
+            7
+          ],
+          "action": "Charge",
+          "loss_old": 0.8000000000000007,
+          "loss_new": 3.8000000000000007
+        },
+        {
+          "state": [
+            4,
+            0,
+            10
+          ],
+          "action": "Charge",
+          "loss_old": 0.8000000000000007,
+          "loss_new": 3.8000000000000007
+        }
+      ],
+      "watched": {
+        "(0, 0, 2)": {
+          "switches": 68,
+          "best_greedy_share_last_10000": 0.0087
+        },
+        "(0, 1, 2)": {
+          "switches": 203,
+          "best_greedy_share_last_10000": 0.035
+        },
+        "(2, 0, 4)": {
+          "switches": 103,
+          "best_greedy_share_last_10000": 0.7787
+        }
+      },
+      "retraining_gain": 0.5313761812655997
+    },
+    {
+      "seed": 17,
+      "kept_value_new": 18.6670626903898,
+      "retrained_value_new": 18.5749073591218,
+      "kept_wrong_states_at_old": [],
+      "retrained_wrong_states_at_new": [
+        [
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ]
+      ],
+      "retrained_wrong_actions": {
+        "(0, 0, 2)": "Wait",
+        "(0, 1, 2)": "Wait"
+      },
+      "kept_wrong_loss": [],
+      "watched": {
+        "(0, 0, 2)": {
+          "switches": 82,
+          "best_greedy_share_last_10000": 0.044
+        },
+        "(0, 1, 2)": {
+          "switches": 214,
+          "best_greedy_share_last_10000": 0.0757
+        },
+        "(2, 0, 4)": {
+          "switches": 63,
+          "best_greedy_share_last_10000": 0.7077
+        }
+      },
+      "retraining_gain": -0.09215533126799968
+    },
+    {
+      "seed": 18,
+      "kept_value_new": 18.6670626903898,
+      "retrained_value_new": 18.4758975200482,
+      "kept_wrong_states_at_old": [],
+      "retrained_wrong_states_at_new": [
+        [
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          2,
+          0,
+          4
+        ]
+      ],
+      "retrained_wrong_actions": {
+        "(0, 0, 2)": "Wait",
+        "(0, 1, 2)": "Wait",
+        "(2, 0, 4)": "Wait"
+      },
+      "kept_wrong_loss": [],
+      "watched": {
+        "(0, 0, 2)": {
+          "switches": 82,
+          "best_greedy_share_last_10000": 0.0899
+        },
+        "(0, 1, 2)": {
+          "switches": 243,
+          "best_greedy_share_last_10000": 0.0183
+        },
+        "(2, 0, 4)": {
+          "switches": 93,
+          "best_greedy_share_last_10000": 0.5898
+        }
+      },
+      "retraining_gain": -0.1911651703415984
+    },
+    {
+      "seed": 19,
+      "kept_value_new": 18.6670626903898,
+      "retrained_value_new": 18.433898599229803,
+      "kept_wrong_states_at_old": [],
+      "retrained_wrong_states_at_new": [
+        [
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          2,
+          0,
+          3
+        ]
+      ],
+      "retrained_wrong_actions": {
+        "(0, 0, 2)": "Wait",
+        "(0, 1, 2)": "Wait",
+        "(2, 0, 3)": "Charge"
+      },
+      "kept_wrong_loss": [],
+      "watched": {
+        "(0, 0, 2)": {
+          "switches": 96,
+          "best_greedy_share_last_10000": 0.0024
+        },
+        "(0, 1, 2)": {
+          "switches": 207,
+          "best_greedy_share_last_10000": 0.103
+        },
+        "(2, 0, 4)": {
+          "switches": 113,
+          "best_greedy_share_last_10000": 0.5232
+        }
+      },
+      "retraining_gain": -0.23316409115999548
+    },
+    {
+      "seed": 20,
+      "kept_value_new": 18.0192979939498,
+      "retrained_value_new": 18.5749073591218,
+      "kept_wrong_states_at_old": [
+        [
+          2,
+          0,
+          2
+        ],
+        [
+          4,
+          0,
+          2
+        ]
+      ],
+      "retrained_wrong_states_at_new": [
+        [
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ]
+      ],
+      "retrained_wrong_actions": {
+        "(0, 0, 2)": "Wait",
+        "(0, 1, 2)": "Wait"
+      },
+      "kept_wrong_loss": [
+        {
+          "state": [
+            2,
+            0,
+            2
+          ],
+          "action": "Charge",
+          "loss_old": 0.7999999999999998,
+          "loss_new": 3.8
+        },
+        {
+          "state": [
+            4,
+            0,
+            2
+          ],
+          "action": "Charge",
+          "loss_old": 0.7999999999999998,
+          "loss_new": 3.8
+        }
+      ],
+      "watched": {
+        "(0, 0, 2)": {
+          "switches": 113,
+          "best_greedy_share_last_10000": 0.0468
+        },
+        "(0, 1, 2)": {
+          "switches": 171,
+          "best_greedy_share_last_10000": 0.0816
+        },
+        "(2, 0, 4)": {
+          "switches": 101,
+          "best_greedy_share_last_10000": 0.9788
+        }
+      },
+      "retraining_gain": 0.5556093651719998
+    }
+  ],
+  "seeds_summary": {
+    "n_seeds": 20,
+    "kept_mean": 18.477979208385552,
+    "retrained_mean": 18.539398475936622,
+    "kept_min": 17.9268916583482,
+    "kept_max": 18.6670626903898,
+    "retrained_min": 18.433898599229803,
+    "retrained_max": 18.6448565864698,
+    "gain_mean": 0.06141926755107043,
+    "gain_standard_error": 0.061791717045124456,
+    "gain_min": -0.23316409115999548,
+    "gain_max": 0.6480157007735983,
+    "retrained_better_seeds": 8,
+    "retrained_optimal_seeds": 0,
+    "kept_optimal_at_old_seeds": 11,
+    "gain_when_kept_optimal": {
+      "n": 11,
+      "mean": -0.1393990309438351,
+      "min": -0.23316409115999548,
+      "max": -0.022206103919998554
+    },
+    "gain_when_kept_not_optimal": {
+      "n": 9,
+      "mean": 0.30686385460039944,
+      "min": -0.04995392677560062,
+      "max": 0.6480157007735983,
+      "retrained_better": 8
+    },
+    "alpha_check": {
+      "alpha": 0.05,
+      "seeds": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "values": [
+        18.5749073591218,
+        18.5749073591218,
+        18.5749073591218,
+        18.5749073591218,
+        18.5749073591218
+      ],
+      "optimal_seeds": 0
+    }
+  },
+  "why": [
+    {
+      "state": [
+        0,
+        0,
+        2
+      ],
+      "best_action_at_new": "Charge",
+      "seeds_wrong": 19,
+      "seeds_wrong_alpha_check": 5,
+      "wrong_action": "Wait",
+      "loss_of_wrong_action": 0.06994922734799758,
+      "gap_old": 3.5399999999999996,
+      "gap_new": 0.5399999999999997,
+      "target_spread": 2.8411969308726213,
+      "estimate_spread": 0.6518152789669301,
+      "estimate_spread_alpha_check": 0.4549556191373126,
+      "updates_of_best_action_seed1_kept": 4102,
+      "updates_of_best_action_seed1_retrained": 601,
+      "share_of_visits_best_action_seed1_kept": 0.8950469125027275,
+      "share_of_visits_best_action_seed1_retrained": 0.1346326164874552,
+      "retrained_seed1_error_of_best_action": -0.8821597350068902,
+      "switches_min": 56,
+      "switches_max": 113,
+      "switches_median": 84.5,
+      "best_greedy_share_last_10000_median": 0.02255,
+      "best_greedy_share_last_10000_max": 0.0899
+    },
+    {
+      "state": [
+        0,
+        1,
+        2
+      ],
+      "best_action_at_new": "Charge",
+      "seeds_wrong": 20,
+      "seeds_wrong_alpha_check": 5,
+      "wrong_action": "Wait",
+      "loss_of_wrong_action": 0.1632148638119979,
+      "gap_old": 3.5399999999999996,
+      "gap_new": 0.5399999999999997,
+      "target_spread": 2.8411969308726213,
+      "estimate_spread": 0.6518152789669301,
+      "estimate_spread_alpha_check": 0.4549556191373126,
+      "updates_of_best_action_seed1_kept": 9664,
+      "updates_of_best_action_seed1_retrained": 1731,
+      "share_of_visits_best_action_seed1_kept": 0.8892978742983344,
+      "share_of_visits_best_action_seed1_retrained": 0.1669077234596471,
+      "retrained_seed1_error_of_best_action": -0.5843894441514558,
+      "switches_min": 158,
+      "switches_max": 243,
+      "switches_median": 193.0,
+      "best_greedy_share_last_10000_median": 0.0379,
+      "best_greedy_share_last_10000_max": 0.103
+    },
+    {
+      "state": [
+        2,
+        0,
+        3
+      ],
+      "best_action_at_new": "Wait",
+      "seeds_wrong": 1,
+      "seeds_wrong_alpha_check": 0,
+      "wrong_action": "Charge",
+      "loss_of_wrong_action": 0.14100875989199935,
+      "gap_old": 2.2380000000000004,
+      "gap_new": 0.7619999999999996,
+      "target_spread": 0.8523590792617864,
+      "estimate_spread": 0.19554458369007907,
+      "estimate_spread_alpha_check": 0.1364866857411938,
+      "updates_of_best_action_seed1_kept": 480,
+      "updates_of_best_action_seed1_retrained": 5894,
+      "share_of_visits_best_action_seed1_kept": 0.06897542750395172,
+      "share_of_visits_best_action_seed1_retrained": 0.8600612870275791,
+      "retrained_seed1_error_of_best_action": 0.28352502018459536
+    },
+    {
+      "state": [
+        2,
+        0,
+        4
+      ],
+      "best_action_at_new": "Charge",
+      "seeds_wrong": 5,
+      "seeds_wrong_alpha_check": 0,
+      "wrong_action": "Wait",
+      "loss_of_wrong_action": 0.06372918374760062,
+      "gap_old": 0.9113999999999969,
+      "gap_new": 0.6827999999999994,
+      "target_spread": 1.4490104347450363,
+      "estimate_spread": 0.3324257922731343,
+      "estimate_spread_alpha_check": 0.23202736576002936,
+      "updates_of_best_action_seed1_kept": 3705,
+      "updates_of_best_action_seed1_retrained": 3998,
+      "share_of_visits_best_action_seed1_kept": 0.7180232558139535,
+      "share_of_visits_best_action_seed1_retrained": 0.736551215917465,
+      "retrained_seed1_error_of_best_action": -1.3961048251497639,
+      "switches_min": 56,
+      "switches_max": 118,
+      "switches_median": 81.5,
+      "best_greedy_share_last_10000_median": 0.7633,
+      "best_greedy_share_last_10000_max": 1.0
+    },
+    {
+      "state": [
+        2,
+        0,
+        5
+      ],
+      "best_action_at_new": "Charge",
+      "seeds_wrong": 2,
+      "seeds_wrong_alpha_check": 0,
+      "wrong_action": "Wait",
+      "loss_of_wrong_action": 0.10346742784979668,
+      "gap_old": 2.4779999999999998,
+      "gap_new": 0.5380200000000004,
+      "target_spread": 0.786919898337817,
+      "estimate_spread": 0.18053180597451815,
+      "estimate_spread_alpha_check": 0.1260080305133215,
+      "updates_of_best_action_seed1_kept": 6326,
+      "updates_of_best_action_seed1_retrained": 5465,
+      "share_of_visits_best_action_seed1_kept": 0.8764200609587143,
+      "share_of_visits_best_action_seed1_retrained": 0.7593441711824371,
+      "retrained_seed1_error_of_best_action": -0.13809535629809755
+    },
+    {
+      "state": [
+        4,
+        0,
+        3
+      ],
+      "best_action_at_new": "Wait",
+      "seeds_wrong": 1,
+      "seeds_wrong_alpha_check": 0,
+      "wrong_action": "Work",
+      "loss_of_wrong_action": 0.08930625677999515,
+      "gap_old": 0.8000000000000007,
+      "gap_new": 1.8000000000000007,
+      "target_spread": 2.8411969308726217,
+      "estimate_spread": 0.6518152789669303,
+      "estimate_spread_alpha_check": 0.4549556191373127,
+      "updates_of_best_action_seed1_kept": 2071,
+      "updates_of_best_action_seed1_retrained": 2323,
+      "share_of_visits_best_action_seed1_kept": 0.6222956730769231,
+      "share_of_visits_best_action_seed1_retrained": 0.6747022945106013,
+      "retrained_seed1_error_of_best_action": 0.2533033288994986
+    }
+  ]
+}
